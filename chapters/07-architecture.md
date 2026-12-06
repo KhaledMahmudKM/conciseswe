@@ -1416,60 +1416,6 @@ In agile teams, architecture is not a phase done once by a separate person. It *
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-7-software-architecture).
-
-**1. How does the chapter define software architecture?**
-
-- A. The set of structures and decisions that are expensive to change
-- B. The list of classes
-- C. The deployment diagram
-- D. The programming language
-
-**2. What mainly drives architecture?**
-
-- A. The functions the system performs
-- B. The team's favourite framework
-- C. Quality attributes, such as performance, security and modifiability
-- D. The database vendor
-
-**3. How should a quality attribute be written?**
-
-- A. As an adjective, such as fast
-- B. As a user story
-- C. As a class diagram
-- D. As a scenario with a source, stimulus, environment and a measurable response
-
-**4. What do ports and adapters (hexagonal architecture) give you?**
-
-- A. Faster networking
-- B. A core independent of technology, which makes it testable and adaptable
-- C. Automatic scaling
-- D. Fewer classes
-
-**5. What does the chapter recommend as the starting point?**
-
-- A. Microservices from day one
-- B. Serverless functions
-- C. A modular monolith, splitting into services only for a real need
-- D. A distributed event store
-
-**6. What is ATAM?**
-
-- A. A scenario-based method for evaluating architectures, with a utility tree
-- B. A deployment tool
-- C. A design pattern
-- D. A test technique
-
-**7. What is an ADR?**
-
-- A. An architecture decision record: a short document of a decision, its context and consequences
-- B. An automated deployment run
-- C. A database table
-- D. A UML diagram
-
-**8. What is an architectural fitness function?**
-
-- A. A performance benchmark only
-- B. A health check endpoint
-- C. An automated check that enforces an architectural rule, such as 'the core never imports the network library'
-- D. A code formatter
+```quiz
+{"questions": [{"q": "How does the chapter define software architecture?", "options": ["The set of structures and decisions that are expensive to change", "The list of classes", "The deployment diagram", "The programming language"], "answer": 0, "explanation": "Architecture is what is hard to change later."}, {"q": "What mainly drives architecture?", "options": ["The functions the system performs", "The team's favourite framework", "Quality attributes, such as performance, security and modifiability", "The database vendor"], "answer": 2, "explanation": "Many architectures can deliver the same functions; qualities decide between them."}, {"q": "How should a quality attribute be written?", "options": ["As an adjective, such as fast", "As a user story", "As a class diagram", "As a scenario with a source, stimulus, environment and a measurable response"], "answer": 3, "explanation": "A measurable response makes it testable."}, {"q": "What do ports and adapters (hexagonal architecture) give you?", "options": ["Faster networking", "A core independent of technology, which makes it testable and adaptable", "Automatic scaling", "Fewer classes"], "answer": 1, "explanation": "Adapters connect the core to databases, networks and user interfaces through ports."}, {"q": "What does the chapter recommend as the starting point?", "options": ["Microservices from day one", "Serverless functions", "A modular monolith, splitting into services only for a real need", "A distributed event store"], "answer": 2, "explanation": "Microservices add operational cost that must be earned."}, {"q": "What is ATAM?", "options": ["A scenario-based method for evaluating architectures, with a utility tree", "A deployment tool", "A design pattern", "A test technique"], "answer": 0, "explanation": "The Architecture Tradeoff Analysis Method."}, {"q": "What is an ADR?", "options": ["An architecture decision record: a short document of a decision, its context and consequences", "An automated deployment run", "A database table", "A UML diagram"], "answer": 0, "explanation": "ADRs keep the why of decisions with the code."}, {"q": "What is an architectural fitness function?", "options": ["A performance benchmark only", "A health check endpoint", "An automated check that enforces an architectural rule, such as 'the core never imports the network library'", "A code formatter"], "answer": 2, "explanation": "It keeps key rules true as the code changes."}]}
+```

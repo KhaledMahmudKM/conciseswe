@@ -1423,60 +1423,6 @@ Patterns are not goals. Applying them where the problem does not exist adds indi
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-6-design-patterns).
-
-**1. What is a design pattern?**
-
-- A. A reusable library
-- B. A coding style rule
-- C. A UML diagram
-- D. A named solution to a recurring problem in a context, with known consequences
-
-**2. Into which three groups did the Gang of Four sort their 23 patterns?**
-
-- A. Simple, medium, complex
-- B. Creational, structural, behavioural
-- C. Data, logic, interface
-- D. Client, server, database
-
-**3. NetWarden's checks are interchangeable classes behind one interface, chosen at run time. Which pattern is that?**
-
-- A. Observer
-- B. Facade
-- C. Singleton
-- D. Strategy
-
-**4. NetWarden's event bus lets components react to scan events without the engine knowing them. Which pattern?**
-
-- A. Observer
-- B. Adapter
-- C. Decorator
-- D. Repository
-
-**5. Which pattern gives a complicated subsystem one simple entry point, like NetWarden's Assessment?**
-
-- A. Adapter
-- B. Factory
-- C. Facade
-- D. Decorator
-
-**6. Which pattern hides how scan history is stored behind collection-like methods?**
-
-- A. Strategy
-- B. Observer
-- C. Factory
-- D. Repository
-
-**7. Where does NetWarden wire its objects together for dependency injection?**
-
-- A. In every class constructor
-- B. In one composition root, cli.py
-- C. In a global registry
-- D. In the database
-
-**8. What is a god object?**
-
-- A. A well-designed central class
-- B. A singleton
-- C. An anti-pattern: one class that knows and does too much
-- D. An abstract base class
+```quiz
+{"questions": [{"q": "What is a design pattern?", "options": ["A reusable library", "A coding style rule", "A UML diagram", "A named solution to a recurring problem in a context, with known consequences"], "answer": 3, "explanation": "Patterns are solutions plus the forces and trade-offs around them."}, {"q": "Into which three groups did the Gang of Four sort their 23 patterns?", "options": ["Simple, medium, complex", "Creational, structural, behavioural", "Data, logic, interface", "Client, server, database"], "answer": 1, "explanation": "Factory is creational, adapter and facade structural, strategy and observer behavioural."}, {"q": "NetWarden's checks are interchangeable classes behind one interface, chosen at run time. Which pattern is that?", "options": ["Observer", "Facade", "Singleton", "Strategy"], "answer": 3, "explanation": "The reporters follow the same pattern."}, {"q": "NetWarden's event bus lets components react to scan events without the engine knowing them. Which pattern?", "options": ["Observer", "Adapter", "Decorator", "Repository"], "answer": 0, "explanation": "Subscribers register for events; the publisher does not depend on them."}, {"q": "Which pattern gives a complicated subsystem one simple entry point, like NetWarden's Assessment?", "options": ["Adapter", "Factory", "Facade", "Decorator"], "answer": 2, "explanation": "The CLI talks to Assessment, not to the scanner, checks and store separately."}, {"q": "Which pattern hides how scan history is stored behind collection-like methods?", "options": ["Strategy", "Observer", "Factory", "Repository"], "answer": 3, "explanation": "The rest of the code does not know about SQL."}, {"q": "Where does NetWarden wire its objects together for dependency injection?", "options": ["In every class constructor", "In one composition root, cli.py", "In a global registry", "In the database"], "answer": 1, "explanation": "Collaborators are created in one place and passed in."}, {"q": "What is a god object?", "options": ["A well-designed central class", "A singleton", "An anti-pattern: one class that knows and does too much", "An abstract base class"], "answer": 2, "explanation": "Use patterns to resolve real forces; recognise anti-patterns too."}]}
+```

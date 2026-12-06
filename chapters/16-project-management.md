@@ -1214,60 +1214,6 @@ The causes in the literature repeat: unclear or changing requirements without ch
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-16-project-management).
-
-**1. Which four constraints does a project balance?**
-
-- A. People, tools, process, budget
-- B. Scope, time, cost and quality
-- C. Speed, size, risk, value
-- D. Code, tests, docs, releases
-
-**2. What is a work breakdown structure?**
-
-- A. An organisation chart
-- B. A Gantt chart
-- C. A hierarchy of the work, split into deliverable pieces small enough to estimate
-- D. A risk register
-
-**3. What does the cone of uncertainty show?**
-
-- A. Early estimates are uncertain and narrow as the project learns more
-- B. Risks always grow
-- C. Velocity increases
-- D. Costs are fixed
-
-**4. What is the main purpose of planning poker?**
-
-- A. Quick team estimation that surfaces different assumptions
-- B. Gambling on deadlines
-- C. Assigning tasks
-- D. Measuring velocity
-
-**5. What determines a project's minimum duration in critical path analysis?**
-
-- A. The number of tasks
-- B. The shortest task
-- C. The longest chain of dependent tasks
-- D. The team size
-
-**6. Why should velocity never be used to compare teams?**
-
-- A. It is secret
-- B. Story points are relative to each team, so the numbers are not comparable
-- C. It is always the same
-- D. It measures quality
-
-**7. Which is a risk response strategy?**
-
-- A. Ignore
-- B. Hide
-- C. Postpone forever
-- D. Transfer
-
-**8. How is risk exposure usually estimated?**
-
-- A. Cost of the project
-- B. Probability times impact
-- C. Number of risks
-- D. Time to fix
+```quiz
+{"questions": [{"q": "Which four constraints does a project balance?", "options": ["People, tools, process, budget", "Scope, time, cost and quality", "Speed, size, risk, value", "Code, tests, docs, releases"], "answer": 1, "explanation": "Agile fixes time and cost and lets scope vary."}, {"q": "What is a work breakdown structure?", "options": ["An organisation chart", "A Gantt chart", "A hierarchy of the work, split into deliverable pieces small enough to estimate", "A risk register"], "answer": 2, "explanation": "In agile projects, the backlog plays this role."}, {"q": "What does the cone of uncertainty show?", "options": ["Early estimates are uncertain and narrow as the project learns more", "Risks always grow", "Velocity increases", "Costs are fixed"], "answer": 0, "explanation": "Estimate in ranges, especially early."}, {"q": "What is the main purpose of planning poker?", "options": ["Quick team estimation that surfaces different assumptions", "Gambling on deadlines", "Assigning tasks", "Measuring velocity"], "answer": 0, "explanation": "Big disagreements reveal misunderstandings worth discussing."}, {"q": "What determines a project's minimum duration in critical path analysis?", "options": ["The number of tasks", "The shortest task", "The longest chain of dependent tasks", "The team size"], "answer": 2, "explanation": "Any delay on the critical path delays the project."}, {"q": "Why should velocity never be used to compare teams?", "options": ["It is secret", "Story points are relative to each team, so the numbers are not comparable", "It is always the same", "It measures quality"], "answer": 1, "explanation": "Comparing invites inflated estimates."}, {"q": "Which is a risk response strategy?", "options": ["Ignore", "Hide", "Postpone forever", "Transfer"], "answer": 3, "explanation": "The four responses are avoid, transfer, mitigate and accept."}, {"q": "How is risk exposure usually estimated?", "options": ["Cost of the project", "Probability times impact", "Number of risks", "Time to fix"], "answer": 1, "explanation": "It ranks which risks deserve attention first."}]}
+```

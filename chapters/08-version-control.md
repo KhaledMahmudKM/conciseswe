@@ -1078,60 +1078,6 @@ A `.gitignore` file lists what to leave out. Leaked secrets are a serious, commo
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-8-version-control-and-collaboration).
-
-**1. Why is Git called distributed?**
-
-- A. It runs on many servers
-- B. Every clone holds the full history and can commit without a server
-- C. Branches are distributed to users
-- D. It splits files into chunks
-
-**2. In what order does work flow in Git?**
-
-- A. Commit, stage, working tree
-- B. Remote, commit, working tree
-- C. Working tree, staging area, commit, then remote
-- D. Staging area, working tree, commit
-
-**3. What is a Git branch?**
-
-- A. A cheap, movable pointer to a commit
-- B. A copy of all files
-- C. A separate repository
-- D. A tag
-
-**4. When is rebasing dangerous?**
-
-- A. On commits that others already have, because it rewrites history
-- B. On a local branch
-- C. Before a merge
-- D. On the main branch of a new repository
-
-**5. What characterises GitHub flow and trunk-based development?**
-
-- A. Long-lived release branches
-- B. No branches at all
-- C. Short-lived branches and frequent integration
-- D. One branch per developer forever
-
-**6. What should a good commit message explain?**
-
-- A. Which files changed
-- B. Why the change was made
-- C. The developer's name
-- D. The time of the change
-
-**7. What is a main benefit of code review besides catching defects?**
-
-- A. Faster builds
-- B. Fewer commits
-- C. Automatic formatting
-- D. Spreading knowledge of the code across the team
-
-**8. A secret was committed and pushed. What must you do?**
-
-- A. Delete the file in a new commit
-- B. Revoke and replace the secret, since it remains in history
-- C. Rename the file
-- D. Make the repository private
+```quiz
+{"questions": [{"q": "Why is Git called distributed?", "options": ["It runs on many servers", "Every clone holds the full history and can commit without a server", "Branches are distributed to users", "It splits files into chunks"], "answer": 1, "explanation": "A remote is just another repository you share with."}, {"q": "In what order does work flow in Git?", "options": ["Commit, stage, working tree", "Remote, commit, working tree", "Working tree, staging area, commit, then remote", "Staging area, working tree, commit"], "answer": 2, "explanation": "git add stages; git commit records; git push shares."}, {"q": "What is a Git branch?", "options": ["A cheap, movable pointer to a commit", "A copy of all files", "A separate repository", "A tag"], "answer": 0, "explanation": "History is a graph of commits; branches just point into it."}, {"q": "When is rebasing dangerous?", "options": ["On commits that others already have, because it rewrites history", "On a local branch", "Before a merge", "On the main branch of a new repository"], "answer": 0, "explanation": "Only rebase commits you have not shared."}, {"q": "What characterises GitHub flow and trunk-based development?", "options": ["Long-lived release branches", "No branches at all", "Short-lived branches and frequent integration", "One branch per developer forever"], "answer": 2, "explanation": "Gitflow, with its release branches, suits scheduled releases."}, {"q": "What should a good commit message explain?", "options": ["Which files changed", "Why the change was made", "The developer's name", "The time of the change"], "answer": 1, "explanation": "Git already records what changed and who; the message carries the reason."}, {"q": "What is a main benefit of code review besides catching defects?", "options": ["Faster builds", "Fewer commits", "Automatic formatting", "Spreading knowledge of the code across the team"], "answer": 3, "explanation": "Keep pull requests small and automate style checks so reviewers focus on substance."}, {"q": "A secret was committed and pushed. What must you do?", "options": ["Delete the file in a new commit", "Revoke and replace the secret, since it remains in history", "Rename the file", "Make the repository private"], "answer": 1, "explanation": "Removing it from the latest commit does not remove it from the history or from clones."}]}
+```

@@ -1430,60 +1430,6 @@ Then imagine three changes and count the files each would touch: a new check; a 
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-5-design-principles).
-
-**1. What is the design goal for modules, in terms of coupling and cohesion?**
-
-- A. Low coupling, high cohesion
-- B. High coupling, low cohesion
-- C. High coupling, high cohesion
-- D. Low coupling, low cohesion
-
-**2. According to Parnas, how should a system be divided into modules?**
-
-- A. By the steps of a flowchart
-- B. By file size
-- C. To hide design decisions likely to change
-- D. By team
-
-**3. Which SOLID principle says a module should be open for extension but closed for modification?**
-
-- A. Single responsibility
-- B. Open/closed
-- C. Liskov substitution
-- D. Dependency inversion
-
-**4. A reporter class has render() but returns bytes where callers expect text. Which principle does it break?**
-
-- A. Interface segregation
-- B. DRY
-- C. KISS
-- D. Liskov substitution
-
-**5. What does dependency inversion ask for?**
-
-- A. Low-level modules depend on high-level ones by name
-- B. High-level modules depend on abstractions, not on concrete low-level details
-- C. No dependencies at all
-- D. Inheritance everywhere
-
-**6. The CVSS-to-severity mapping exists only in Severity.from_cvss. Which principle is that?**
-
-- A. YAGNI
-- B. Law of Demeter
-- C. KISS
-- D. DRY
-
-**7. Not building a plugin loader until someone needs one follows which principle?**
-
-- A. YAGNI
-- B. DRY
-- C. SOLID
-- D. Demeter
-
-**8. What is a leaky abstraction?**
-
-- A. One that crashes
-- B. One with too many methods
-- C. One whose callers must know about the details it was meant to hide
-- D. One that is not documented
+```quiz
+{"questions": [{"q": "What is the design goal for modules, in terms of coupling and cohesion?", "options": ["Low coupling, high cohesion", "High coupling, low cohesion", "High coupling, high cohesion", "Low coupling, low cohesion"], "answer": 0, "explanation": "Each module has one theme, and a change in one rarely forces changes elsewhere."}, {"q": "According to Parnas, how should a system be divided into modules?", "options": ["By the steps of a flowchart", "By file size", "To hide design decisions likely to change", "By team"], "answer": 2, "explanation": "Information hiding: each module keeps a likely-to-change decision behind its interface."}, {"q": "Which SOLID principle says a module should be open for extension but closed for modification?", "options": ["Single responsibility", "Open/closed", "Liskov substitution", "Dependency inversion"], "answer": 1, "explanation": "NetWarden adds a check with one new class and no engine changes."}, {"q": "A reporter class has render() but returns bytes where callers expect text. Which principle does it break?", "options": ["Interface segregation", "DRY", "KISS", "Liskov substitution"], "answer": 3, "explanation": "Substitutability is about behaviour, not just method names."}, {"q": "What does dependency inversion ask for?", "options": ["Low-level modules depend on high-level ones by name", "High-level modules depend on abstractions, not on concrete low-level details", "No dependencies at all", "Inheritance everywhere"], "answer": 1, "explanation": "Passing collaborators in, rather than creating them inside, is dependency injection."}, {"q": "The CVSS-to-severity mapping exists only in Severity.from_cvss. Which principle is that?", "options": ["YAGNI", "Law of Demeter", "KISS", "DRY"], "answer": 3, "explanation": "Every piece of knowledge has one authoritative place."}, {"q": "Not building a plugin loader until someone needs one follows which principle?", "options": ["YAGNI", "DRY", "SOLID", "Demeter"], "answer": 0, "explanation": "You Aren't Gonna Need It: no features for imagined future needs."}, {"q": "What is a leaky abstraction?", "options": ["One that crashes", "One with too many methods", "One whose callers must know about the details it was meant to hide", "One that is not documented"], "answer": 2, "explanation": "Spolsky observed that all non-trivial abstractions leak to some degree."}]}
+```

@@ -1057,60 +1057,6 @@ Software engineers make decisions that affect people who never see the code: pat
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-1-what-is-software-engineering).
-
-**1. Which three words describe the approach in the standard definition of software engineering?**
-
-- A. Systematic, disciplined and quantifiable
-- B. Fast, cheap and good
-- C. Agile, lean and iterative
-- D. Creative, flexible and informal
-
-**2. What does 'programming integrated over time' mean?**
-
-- A. Programming done in long sessions
-- B. Writing code with timestamps
-- C. Software engineering's practices exist to cope with many authors, users, changes and long lifetimes
-- D. Using a scheduler in programs
-
-**3. Which of Brooks's essential difficulties says software must fit arbitrary external interfaces and rules?**
-
-- A. Complexity
-- B. Conformity
-- C. Changeability
-- D. Invisibility
-
-**4. What does Brooks's law state?**
-
-- A. Software costs double every year
-- B. Every program contains at least one bug
-- C. Work expands to fill the time available
-- D. Adding people to a late software project makes it later
-
-**5. Why does the book stress finding problems early?**
-
-- A. Early problems are more interesting
-- B. A mistake costs more to fix the later in the lifecycle it is found
-- C. Testers are cheaper early
-- D. Late problems cannot be fixed
-
-**6. What does ISO/IEC 25010 describe?**
-
-- A. A process model
-- B. A coding style
-- C. A UML diagram type
-- D. Software product quality, split into characteristics such as security and performance efficiency
-
-**7. Which lesson about quality characteristics does the chapter draw?**
-
-- A. They compete: more security checks can slow a scan, and engineering trades them off
-- B. They are independent
-- C. Only functional suitability matters
-- D. They apply only to safety-critical software
-
-**8. Why does NetWarden refuse a target outside its scope before sending any packet?**
-
-- A. To save bandwidth
-- B. The scanner cannot reach other networks
-- C. It is a requirement: assessing networks you are not authorised to assess is harmful and often illegal
-- D. To make testing easier
+```quiz
+{"questions": [{"q": "Which three words describe the approach in the standard definition of software engineering?", "options": ["Systematic, disciplined and quantifiable", "Fast, cheap and good", "Agile, lean and iterative", "Creative, flexible and informal"], "answer": 0, "explanation": "A method, followed even under deadline pressure, with progress and quality measured."}, {"q": "What does 'programming integrated over time' mean?", "options": ["Programming done in long sessions", "Writing code with timestamps", "Software engineering's practices exist to cope with many authors, users, changes and long lifetimes", "Using a scheduler in programs"], "answer": 2, "explanation": "An assignment script has one author and a short life; a product has many authors and a long life."}, {"q": "Which of Brooks's essential difficulties says software must fit arbitrary external interfaces and rules?", "options": ["Complexity", "Conformity", "Changeability", "Invisibility"], "answer": 1, "explanation": "NetWarden must parse banners from dozens of products, each in its own format."}, {"q": "What does Brooks's law state?", "options": ["Software costs double every year", "Every program contains at least one bug", "Work expands to fill the time available", "Adding people to a late software project makes it later"], "answer": 3, "explanation": "New people need training, and each one adds communication paths."}, {"q": "Why does the book stress finding problems early?", "options": ["Early problems are more interesting", "A mistake costs more to fix the later in the lifecycle it is found", "Testers are cheaper early", "Late problems cannot be fixed"], "answer": 1, "explanation": "A requirements error found in operation can cost many times more than one found in review."}, {"q": "What does ISO/IEC 25010 describe?", "options": ["A process model", "A coding style", "A UML diagram type", "Software product quality, split into characteristics such as security and performance efficiency"], "answer": 3, "explanation": "The 2023 edition has nine product quality characteristics."}, {"q": "Which lesson about quality characteristics does the chapter draw?", "options": ["They compete: more security checks can slow a scan, and engineering trades them off", "They are independent", "Only functional suitability matters", "They apply only to safety-critical software"], "answer": 0, "explanation": "Quality is multi-dimensional and the dimensions pull against each other."}, {"q": "Why does NetWarden refuse a target outside its scope before sending any packet?", "options": ["To save bandwidth", "The scanner cannot reach other networks", "It is a requirement: assessing networks you are not authorised to assess is harmful and often illegal", "To make testing easier"], "answer": 2, "explanation": "Software engineers' decisions affect people who never see the code, such as the owners of scanned networks."}]}
+```

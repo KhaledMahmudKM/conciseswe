@@ -735,60 +735,6 @@ Eventually software is retired. A responsible retirement announces a timeline, p
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-15-maintenance-and-evolution).
-
-**1. What does maintenance usually cost compared with initial development?**
-
-- A. More
-- B. Much less
-- C. About the same
-- D. Nothing, if the code is good
-
-**2. What do Lehman's laws say about real-world software?**
-
-- A. It can be finished
-- B. It never needs updates
-- C. It must keep changing, and its complexity grows unless actively reduced
-- D. It gets simpler with age
-
-**3. Updating NetWarden to work with a new Python version is which kind of maintenance?**
-
-- A. Corrective
-- B. Perfective
-- C. Preventive
-- D. Adaptive
-
-**4. Michael Feathers defines legacy code as what?**
-
-- A. Old code
-- B. Code without tests
-- C. Code in an old language
-- D. Code written by someone else
-
-**5. Before changing legacy code, what should you add first?**
-
-- A. Comments
-- B. New features
-- C. Characterisation tests at seams, recording what the code does today
-- D. A rewrite plan
-
-**6. What is the strangler fig pattern?**
-
-- A. Replacing a system incrementally, routing more and more to the new parts until the old one can go
-- B. A big-bang rewrite
-- C. A testing technique
-- D. A branching strategy
-
-**7. How should you remove a feature others depend on?**
-
-- A. Deprecate it first, with a warning and a timeline, then remove it
-- B. Delete it in the next release
-- C. Rename it
-- D. Hide it from the documentation
-
-**8. The Ubuntu OpenSSH false alarm, where a patched version still matched an old CVE, is an example of what?**
-
-- A. A typo
-- B. A hardware fault
-- C. A requirements gap revealed in operation, handled through the normal process
-- D. A network outage
+```quiz
+{"questions": [{"q": "What does maintenance usually cost compared with initial development?", "options": ["More", "Much less", "About the same", "Nothing, if the code is good"], "answer": 0, "explanation": "Most of the cost of successful software comes after its first release."}, {"q": "What do Lehman's laws say about real-world software?", "options": ["It can be finished", "It never needs updates", "It must keep changing, and its complexity grows unless actively reduced", "It gets simpler with age"], "answer": 2, "explanation": "Software that stops changing becomes less useful."}, {"q": "Updating NetWarden to work with a new Python version is which kind of maintenance?", "options": ["Corrective", "Perfective", "Preventive", "Adaptive"], "answer": 3, "explanation": "Adaptive maintenance keeps software working in a changed environment."}, {"q": "Michael Feathers defines legacy code as what?", "options": ["Old code", "Code without tests", "Code in an old language", "Code written by someone else"], "answer": 1, "explanation": "Without tests, every change is risky."}, {"q": "Before changing legacy code, what should you add first?", "options": ["Comments", "New features", "Characterisation tests at seams, recording what the code does today", "A rewrite plan"], "answer": 2, "explanation": "They protect current behaviour while you change the structure."}, {"q": "What is the strangler fig pattern?", "options": ["Replacing a system incrementally, routing more and more to the new parts until the old one can go", "A big-bang rewrite", "A testing technique", "A branching strategy"], "answer": 0, "explanation": "Big-bang rewrites are risky; incremental replacement keeps the system working."}, {"q": "How should you remove a feature others depend on?", "options": ["Deprecate it first, with a warning and a timeline, then remove it", "Delete it in the next release", "Rename it", "Hide it from the documentation"], "answer": 0, "explanation": "Users need time to move."}, {"q": "The Ubuntu OpenSSH false alarm, where a patched version still matched an old CVE, is an example of what?", "options": ["A typo", "A hardware fault", "A requirements gap revealed in operation, handled through the normal process", "A network outage"], "answer": 2, "explanation": "Backported security fixes keep the old version number, so version matching alone is wrong."}]}
+```

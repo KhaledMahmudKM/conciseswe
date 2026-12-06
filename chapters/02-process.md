@@ -1103,60 +1103,6 @@ NetWarden was developed with **Scrum** in three two-week sprints, because the re
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-2-software-process-models).
-
-**1. When does a plan-driven process such as waterfall work best?**
-
-- A. When requirements change weekly
-- B. When there is no customer
-- C. For small prototypes
-- D. When requirements are well understood and stable, and the cost of failure is high
-
-**2. What does the V-model add to waterfall?**
-
-- A. Sprints
-- B. It pairs each specification with the test level that will verify it
-- C. WIP limits
-- D. Daily stand-ups
-
-**3. What drives each loop of Boehm's spiral model?**
-
-- A. The calendar
-- B. The number of developers
-- C. Customer complaints
-- D. The biggest remaining risks, often resolved by building a prototype
-
-**4. Which is one of the four values of the Agile Manifesto?**
-
-- A. Responding to change over following a plan
-- B. Comprehensive documentation over working software
-- C. Processes and tools over individuals
-- D. Contract negotiation over customer collaboration
-
-**5. In Scrum, who orders the product backlog?**
-
-- A. The scrum master
-- B. The developers
-- C. The product owner
-- D. The stakeholders
-
-**6. What is the definition of done?**
-
-- A. The sprint end date
-- B. The product owner's approval
-- C. The last item in the backlog
-- D. A shared checklist every increment must satisfy, such as tests passing and code reviewed
-
-**7. What does Kanban limit to make bottlenecks visible?**
-
-- A. Sprint length
-- B. Work in progress
-- C. Team size
-- D. Backlog size
-
-**8. Why was NetWarden developed with Scrum but its safety requirements fixed up front?**
-
-- A. Scrum forbids safety requirements
-- B. The team did not know Scrum well
-- C. Requirements were expected to change, but safety rules were too important to leave to change: a hybrid
-- D. Waterfall was cheaper
+```quiz
+{"questions": [{"q": "When does a plan-driven process such as waterfall work best?", "options": ["When requirements change weekly", "When there is no customer", "For small prototypes", "When requirements are well understood and stable, and the cost of failure is high"], "answer": 3, "explanation": "Its weakness is that working software, and early errors, appear very late."}, {"q": "What does the V-model add to waterfall?", "options": ["Sprints", "It pairs each specification with the test level that will verify it", "WIP limits", "Daily stand-ups"], "answer": 1, "explanation": "Acceptance tests from requirements, system tests from the system specification, and so on."}, {"q": "What drives each loop of Boehm's spiral model?", "options": ["The calendar", "The number of developers", "Customer complaints", "The biggest remaining risks, often resolved by building a prototype"], "answer": 3, "explanation": "Risk decides what each iteration tackles."}, {"q": "Which is one of the four values of the Agile Manifesto?", "options": ["Responding to change over following a plan", "Comprehensive documentation over working software", "Processes and tools over individuals", "Contract negotiation over customer collaboration"], "answer": 0, "explanation": "The others are individuals and interactions, working software, and customer collaboration, each valued over its counterpart."}, {"q": "In Scrum, who orders the product backlog?", "options": ["The scrum master", "The developers", "The product owner", "The stakeholders"], "answer": 2, "explanation": "The product owner is accountable for maximising value."}, {"q": "What is the definition of done?", "options": ["The sprint end date", "The product owner's approval", "The last item in the backlog", "A shared checklist every increment must satisfy, such as tests passing and code reviewed"], "answer": 3, "explanation": "NetWarden's is in its CONTRIBUTING.md; without one, done means something different to everyone."}, {"q": "What does Kanban limit to make bottlenecks visible?", "options": ["Sprint length", "Work in progress", "Team size", "Backlog size"], "answer": 1, "explanation": "There are no sprints or prescribed roles; items are pulled when there is capacity."}, {"q": "Why was NetWarden developed with Scrum but its safety requirements fixed up front?", "options": ["Scrum forbids safety requirements", "The team did not know Scrum well", "Requirements were expected to change, but safety rules were too important to leave to change: a hybrid", "Waterfall was cheaper"], "answer": 2, "explanation": "Choose by the project's risks; most organisations use hybrids."}]}
+```

@@ -1216,60 +1216,6 @@ A NetWarden example: a weekly scan disrupted an old network printer that crashed
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-14-deployment-and-devops).
-
-**1. What does CALMS stand for in DevOps?**
-
-- A. Code, Automation, Linux, Monitoring, Security
-- B. Cloud, Agile, Logs, Metrics, SRE
-- C. CI, ALM, Lean, Merge, Ship
-- D. Culture, Automation, Lean, Measurement, Sharing
-
-**2. What does a multi-stage container build achieve?**
-
-- A. Faster tests
-- B. A small final image without build tools
-- C. Several containers per image
-- D. Automatic scaling
-
-**3. Where should configuration such as addresses and credentials live?**
-
-- A. Hard-coded in the source
-- B. In comments
-- C. In the container image
-- D. Outside the code, in the environment or configuration files per deployment
-
-**4. Which release strategy sends a small share of users to the new version first?**
-
-- A. Canary
-- B. Big bang
-- C. Blue-green
-- D. Recreate
-
-**5. What do feature flags let a team do?**
-
-- A. Skip testing
-- B. Encrypt features
-- C. Deploy code with a feature turned off, and turn it on separately from the deployment
-- D. Remove the need for version control
-
-**6. What are the three pillars of observability?**
-
-- A. CPU, memory and disk
-- B. Alerts, dashboards and tickets
-- C. Builds, tests and releases
-- D. Logs, metrics and traces
-
-**7. What do the DORA findings show about speed and stability?**
-
-- A. They trade off: faster means less stable
-- B. They improve together in high-performing teams
-- C. Stability does not matter
-- D. Speed only matters for startups
-
-**8. During an incident, what comes first?**
-
-- A. Finding who caused it
-- B. Writing the postmortem
-- C. Mitigating the impact, then learning through a blameless postmortem
-- D. Rewriting the component
+```quiz
+{"questions": [{"q": "What does CALMS stand for in DevOps?", "options": ["Code, Automation, Linux, Monitoring, Security", "Cloud, Agile, Logs, Metrics, SRE", "CI, ALM, Lean, Merge, Ship", "Culture, Automation, Lean, Measurement, Sharing"], "answer": 3, "explanation": "DevOps is as much about culture and flow as about tools."}, {"q": "What does a multi-stage container build achieve?", "options": ["Faster tests", "A small final image without build tools", "Several containers per image", "Automatic scaling"], "answer": 1, "explanation": "Build in one stage, copy only what runs into the final stage, and run as a non-root user."}, {"q": "Where should configuration such as addresses and credentials live?", "options": ["Hard-coded in the source", "In comments", "In the container image", "Outside the code, in the environment or configuration files per deployment"], "answer": 3, "explanation": "The same artifact runs in every environment with different configuration."}, {"q": "Which release strategy sends a small share of users to the new version first?", "options": ["Canary", "Big bang", "Blue-green", "Recreate"], "answer": 0, "explanation": "Blue-green switches all traffic between two identical environments; rolling replaces instances gradually."}, {"q": "What do feature flags let a team do?", "options": ["Skip testing", "Encrypt features", "Deploy code with a feature turned off, and turn it on separately from the deployment", "Remove the need for version control"], "answer": 2, "explanation": "They separate deployment from release."}, {"q": "What are the three pillars of observability?", "options": ["CPU, memory and disk", "Alerts, dashboards and tickets", "Builds, tests and releases", "Logs, metrics and traces"], "answer": 3, "explanation": "SLOs define the reliability targets these signals are measured against."}, {"q": "What do the DORA findings show about speed and stability?", "options": ["They trade off: faster means less stable", "They improve together in high-performing teams", "Stability does not matter", "Speed only matters for startups"], "answer": 1, "explanation": "Deployment frequency, lead time, change failure rate and recovery time move together."}, {"q": "During an incident, what comes first?", "options": ["Finding who caused it", "Writing the postmortem", "Mitigating the impact, then learning through a blameless postmortem", "Rewriting the component"], "answer": 2, "explanation": "Blameless postmortems focus on systems, not people."}]}
+```

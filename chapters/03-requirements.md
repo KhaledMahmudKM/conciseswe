@@ -1257,60 +1257,6 @@ Requirements change, and that is normal. What matters is that change is **visibl
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-3-requirements-engineering).
-
-**1. Which requirements engineering activity checks that these are the right requirements?**
-
-- A. Validation
-- B. Elicitation
-- C. Specification
-- D. Management
-
-**2. For NetWarden, who is a stakeholder who never uses the system?**
-
-- A. The administrator
-- B. The developers
-- C. The owners of the machines being scanned
-- D. The CI pipeline
-
-**3. Which of these is a well-written non-functional requirement?**
-
-- A. The scan should be fast
-- B. The tool should be safe
-- C. The code should be maintainable
-- D. A /24 network on the 17 default ports shall complete in under 60 s on a LAN
-
-**4. The requirement 'Use a SQLite table' is poor. Which characteristic does it break?**
-
-- A. Verifiable
-- B. Appropriate: it says how, not what
-- C. Singular
-- D. Feasible
-
-**5. What is the role of acceptance criteria in a user story?**
-
-- A. They estimate the story
-- B. They name the user role
-- C. They record what the conversation decided, and become tests
-- D. They assign the story to a sprint
-
-**6. What does INVEST stand for?**
-
-- A. Independent, Negotiable, Valuable, Estimable, Small, Testable
-- B. Iterative, New, Verified, Estimated, Simple, Tracked
-- C. Important, Necessary, Valid, Exact, Short, Timed
-- D. Initial, Normal, Variable, Extended, Stable, Typed
-
-**7. What are use cases better at than user stories?**
-
-- A. Capturing alternative flows, such as what happens when a target is out of scope
-- B. Estimating effort
-- C. Prioritising
-- D. Describing the user interface
-
-**8. What does traceability give you when the scope rule changes?**
-
-- A. A new baseline automatically
-- B. A MoSCoW priority
-- C. Links showing exactly which design, code and tests realise that requirement
-- D. An approval from the product owner
+```quiz
+{"questions": [{"q": "Which requirements engineering activity checks that these are the right requirements?", "options": ["Validation", "Elicitation", "Specification", "Management"], "answer": 0, "explanation": "Validation asks 'building the right product?'; verification asks 'building the product right?'."}, {"q": "For NetWarden, who is a stakeholder who never uses the system?", "options": ["The administrator", "The developers", "The owners of the machines being scanned", "The CI pipeline"], "answer": 2, "explanation": "A stakeholder is anyone who affects or is affected by the system."}, {"q": "Which of these is a well-written non-functional requirement?", "options": ["The scan should be fast", "The tool should be safe", "The code should be maintainable", "A /24 network on the 17 default ports shall complete in under 60 s on a LAN"], "answer": 3, "explanation": "Non-functional requirements must be measurable to be verifiable."}, {"q": "The requirement 'Use a SQLite table' is poor. Which characteristic does it break?", "options": ["Verifiable", "Appropriate: it says how, not what", "Singular", "Feasible"], "answer": 1, "explanation": "Better: 'store scan results between runs'."}, {"q": "What is the role of acceptance criteria in a user story?", "options": ["They estimate the story", "They name the user role", "They record what the conversation decided, and become tests", "They assign the story to a sprint"], "answer": 2, "explanation": "Given, When, Then makes them readable and testable."}, {"q": "What does INVEST stand for?", "options": ["Independent, Negotiable, Valuable, Estimable, Small, Testable", "Iterative, New, Verified, Estimated, Simple, Tracked", "Important, Necessary, Valid, Exact, Short, Timed", "Initial, Normal, Variable, Extended, Stable, Typed"], "answer": 0, "explanation": "Bill Wake's criteria for a good user story; a story too big for a sprint is an epic."}, {"q": "What are use cases better at than user stories?", "options": ["Capturing alternative flows, such as what happens when a target is out of scope", "Estimating effort", "Prioritising", "Describing the user interface"], "answer": 0, "explanation": "Many teams use stories for planning and use cases for complex behaviour."}, {"q": "What does traceability give you when the scope rule changes?", "options": ["A new baseline automatically", "A MoSCoW priority", "Links showing exactly which design, code and tests realise that requirement", "An approval from the product owner"], "answer": 2, "explanation": "Traceability links each requirement back to its source and forward to its realisation."}]}
+```

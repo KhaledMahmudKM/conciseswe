@@ -992,60 +992,6 @@ The pipeline has the keys to the kingdom: it can change production. Treat it as 
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-13-build-automation-and-cicd).
-
-**1. What is continuous integration?**
-
-- A. Merging to main frequently, each change verified by a fast, self-testing automated build
-- B. Releasing every week
-- C. Integrating with other companies
-- D. Running tests once before release
-
-**2. Which file describes a modern Python project's build, dependencies and tools?**
-
-- A. setup.cfg only
-- B. requirements.txt only
-- C. pyproject.toml
-- D. Makefile
-
-**3. What does the chapter advise for dependencies?**
-
-- A. Always use the latest version
-- B. Declare, pin, update deliberately, and audit them
-- C. Copy them into the repository
-- D. Avoid all dependencies
-
-**4. Why does NetWarden's pipeline test on three Python versions?**
-
-- A. To make builds slower
-- B. Because pytest requires it
-- C. To compare speed
-- D. To catch incompatibilities across the versions users run
-
-**5. How do continuous delivery and continuous deployment differ?**
-
-- A. They are the same
-- B. Delivery keeps every change releasable; deployment releases every passing change automatically
-- C. Deployment needs no tests
-- D. Delivery is only for mobile apps
-
-**6. What does 'build once, promote the same artifact' prevent?**
-
-- A. Slow builds
-- B. Version numbers
-- C. Dependency updates
-- D. Differences between what was tested and what is released
-
-**7. Under semantic versioning, which part changes for an incompatible API change?**
-
-- A. Major
-- B. Patch
-- C. Minor
-- D. Build
-
-**8. Which is a pipeline security practice from the chapter?**
-
-- A. Give the pipeline admin rights everywhere
-- B. Store secrets in the repository
-- C. Least privilege, managed secrets, and care with untrusted pull requests
-- D. Run every fork's code with secrets
+```quiz
+{"questions": [{"q": "What is continuous integration?", "options": ["Merging to main frequently, each change verified by a fast, self-testing automated build", "Releasing every week", "Integrating with other companies", "Running tests once before release"], "answer": 0, "explanation": "A broken build is fixed first, before new work."}, {"q": "Which file describes a modern Python project's build, dependencies and tools?", "options": ["setup.cfg only", "requirements.txt only", "pyproject.toml", "Makefile"], "answer": 2, "explanation": "Build automation turns source into tested, packaged artifacts with one command."}, {"q": "What does the chapter advise for dependencies?", "options": ["Always use the latest version", "Declare, pin, update deliberately, and audit them", "Copy them into the repository", "Avoid all dependencies"], "answer": 1, "explanation": "Pinning gives reproducible builds; audits catch known vulnerabilities."}, {"q": "Why does NetWarden's pipeline test on three Python versions?", "options": ["To make builds slower", "Because pytest requires it", "To compare speed", "To catch incompatibilities across the versions users run"], "answer": 3, "explanation": "A test matrix runs the same jobs in several environments."}, {"q": "How do continuous delivery and continuous deployment differ?", "options": ["They are the same", "Delivery keeps every change releasable; deployment releases every passing change automatically", "Deployment needs no tests", "Delivery is only for mobile apps"], "answer": 1, "explanation": "Both depend on a reliable pipeline."}, {"q": "What does 'build once, promote the same artifact' prevent?", "options": ["Slow builds", "Version numbers", "Dependency updates", "Differences between what was tested and what is released"], "answer": 3, "explanation": "Rebuilding for each environment can change what you ship."}, {"q": "Under semantic versioning, which part changes for an incompatible API change?", "options": ["Major", "Patch", "Minor", "Build"], "answer": 0, "explanation": "MAJOR.MINOR.PATCH: minor for compatible features, patch for compatible fixes."}, {"q": "Which is a pipeline security practice from the chapter?", "options": ["Give the pipeline admin rights everywhere", "Store secrets in the repository", "Least privilege, managed secrets, and care with untrusted pull requests", "Run every fork's code with secrets"], "answer": 2, "explanation": "The pipeline is a target: it holds credentials and produces releases."}]}
+```

@@ -2053,60 +2053,6 @@ pyreverse -o png -p netwarden src/netwarden
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-4-modelling-with-uml-and-c4).
-
-**1. What is a model, in the chapter's sense?**
-
-- A. A full copy of the code
-- B. A simplified representation built to answer particular questions
-- C. A prototype
-- D. A test suite
-
-**2. Which relationship means the part is created and destroyed with the whole, like a ScanResult and its Findings?**
-
-- A. Association
-- B. Aggregation
-- C. Composition
-- D. Dependency
-
-**3. In UML, which relationship is a class implementing an interface?**
-
-- A. Realization
-- B. Generalization
-- C. Association
-- D. Dependency
-
-**4. What does the multiplicity 1..* mean?**
-
-- A. One or more
-- B. Exactly one
-- C. Zero or one
-- D. Any number, including zero
-
-**5. In a sequence diagram, what does an alt fragment show?**
-
-- A. A loop
-- B. An optional step
-- C. Alternative paths, chosen by guards
-- D. A parallel step
-
-**6. When should you model something as a state machine?**
-
-- A. When it has many attributes
-- B. When its response to an event depends on its history
-- C. When it is stored in a database
-- D. When it is deployed on a server
-
-**7. What is a C4 container?**
-
-- A. Always a Docker container
-- B. A UML package
-- C. A class with many attributes
-- D. Anything that runs or stores data separately: an application, a database, a file store
-
-**8. Why keep diagrams as code in the repository?**
-
-- A. They render faster
-- B. They are reviewed and versioned with the code, so they drift out of date less
-- C. UML requires it
-- D. They replace documentation
+```quiz
+{"questions": [{"q": "What is a model, in the chapter's sense?", "options": ["A full copy of the code", "A simplified representation built to answer particular questions", "A prototype", "A test suite"], "answer": 1, "explanation": "Like a subway map: it leaves out what its users don't need."}, {"q": "Which relationship means the part is created and destroyed with the whole, like a ScanResult and its Findings?", "options": ["Association", "Aggregation", "Composition", "Dependency"], "answer": 2, "explanation": "In aggregation the part can exist independently."}, {"q": "In UML, which relationship is a class implementing an interface?", "options": ["Realization", "Generalization", "Association", "Dependency"], "answer": 0, "explanation": "In NetWarden, each check realises the Check Protocol."}, {"q": "What does the multiplicity 1..* mean?", "options": ["One or more", "Exactly one", "Zero or one", "Any number, including zero"], "answer": 0, "explanation": "* is the same as 0..*."}, {"q": "In a sequence diagram, what does an alt fragment show?", "options": ["A loop", "An optional step", "Alternative paths, chosen by guards", "A parallel step"], "answer": 2, "explanation": "opt is an optional step, loop repeats."}, {"q": "When should you model something as a state machine?", "options": ["When it has many attributes", "When its response to an event depends on its history", "When it is stored in a database", "When it is deployed on a server"], "answer": 1, "explanation": "Transitions are labelled event [guard] / action."}, {"q": "What is a C4 container?", "options": ["Always a Docker container", "A UML package", "A class with many attributes", "Anything that runs or stores data separately: an application, a database, a file store"], "answer": 3, "explanation": "The C4 levels are context, containers, components and code."}, {"q": "Why keep diagrams as code in the repository?", "options": ["They render faster", "They are reviewed and versioned with the code, so they drift out of date less", "UML requires it", "They replace documentation"], "answer": 1, "explanation": "PlantUML, Mermaid and Structurizr generate diagrams from text."}]}
+```

@@ -561,60 +561,6 @@ How many problems can you find? At least: meaningless names, a magic slice offse
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-9-clean-code).
-
-**1. Why optimise code for the reader?**
-
-- A. Code is read far more often than it is written
-- B. Readers pay for software
-- C. Compilers prefer readable code
-- D. Short code runs faster
-
-**2. Which is the best name for a variable holding the open services found on a host?**
-
-- A. data
-- B. list1
-- C. open_services
-- D. x
-
-**3. What should a comment usually explain?**
-
-- A. What the code does, line by line
-- B. Why the code is the way it is
-- C. Who wrote it
-- D. When it was written
-
-**4. How should a function be designed?**
-
-- A. Long, to keep logic together
-- B. With many flags to cover all cases
-- C. With global state for speed
-- D. Small, doing one thing at one level of abstraction, with few parameters and no hidden side effects
-
-**5. What is wrong with except Exception: pass?**
-
-- A. Nothing
-- B. It silently swallows every error, hiding failures
-- C. It is slow
-- D. It is not valid Python
-
-**6. What do type hints plus a strict type checker give you?**
-
-- A. Faster programs
-- B. Automatic tests
-- C. Smaller files
-- D. Errors caught before running, and documentation that cannot go stale
-
-**7. Who should enforce code formatting?**
-
-- A. A formatter and linter, automatically, locally and in CI
-- B. Reviewers, in comments
-- C. The team lead
-- D. Nobody
-
-**8. Which describes an expected condition, such as a closed port during a scan?**
-
-- A. An exception to raise and crash
-- B. A bug
-- C. A normal outcome to handle locally
-- D. A reason to stop the scan
+```quiz
+{"questions": [{"q": "Why optimise code for the reader?", "options": ["Code is read far more often than it is written", "Readers pay for software", "Compilers prefer readable code", "Short code runs faster"], "answer": 0, "explanation": "Most of a program's cost is in understanding and changing it."}, {"q": "Which is the best name for a variable holding the open services found on a host?", "options": ["data", "list1", "open_services", "x"], "answer": 2, "explanation": "Intention-revealing names from the domain."}, {"q": "What should a comment usually explain?", "options": ["What the code does, line by line", "Why the code is the way it is", "Who wrote it", "When it was written"], "answer": 1, "explanation": "Let the code show what; docstrings document contracts."}, {"q": "How should a function be designed?", "options": ["Long, to keep logic together", "With many flags to cover all cases", "With global state for speed", "Small, doing one thing at one level of abstraction, with few parameters and no hidden side effects"], "answer": 3, "explanation": "Small functions are easy to name, test and change."}, {"q": "What is wrong with except Exception: pass?", "options": ["Nothing", "It silently swallows every error, hiding failures", "It is slow", "It is not valid Python"], "answer": 1, "explanation": "Raise specific exceptions and report failures at a boundary."}, {"q": "What do type hints plus a strict type checker give you?", "options": ["Faster programs", "Automatic tests", "Smaller files", "Errors caught before running, and documentation that cannot go stale"], "answer": 3, "explanation": "Prefer enums, frozen dataclasses and protocols."}, {"q": "Who should enforce code formatting?", "options": ["A formatter and linter, automatically, locally and in CI", "Reviewers, in comments", "The team lead", "Nobody"], "answer": 0, "explanation": "Style debates disappear when a tool decides."}, {"q": "Which describes an expected condition, such as a closed port during a scan?", "options": ["An exception to raise and crash", "A bug", "A normal outcome to handle locally", "A reason to stop the scan"], "answer": 2, "explanation": "Handle expected conditions locally; reserve exceptions for the unexpected."}]}
+```

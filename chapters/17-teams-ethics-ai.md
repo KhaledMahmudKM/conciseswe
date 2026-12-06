@@ -968,60 +968,6 @@ The practices in this book are not a checklist to complete once. They are habits
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-17-teams-ethics-and-ai-assisted-development).
-
-**1. Which are Tuckman's stages of team development?**
-
-- A. Forming, storming, norming, performing
-- B. Plan, do, check, act
-- C. Hire, train, review, promote
-- D. Start, sprint, release, retire
-
-**2. What did research find to be the strongest predictor of team effectiveness?**
-
-- A. Team size
-- B. Seniority
-- C. Psychological safety
-- D. Office layout
-
-**3. How many communication paths does a team of 6 have?**
-
-- A. 6
-- B. 12
-- C. 15
-- D. 36
-
-**4. What does Conway's law say?**
-
-- A. Teams grow until they fail
-- B. Every team needs a manager
-- C. Code quality falls with team size
-- D. A system's structure tends to mirror the communication structure of the organisation that builds it
-
-**5. What does the ACM/IEEE-CS Software Engineering Code of Ethics put first?**
-
-- A. The employer
-- B. The public interest
-- C. The client
-- D. The profession
-
-**6. What makes NetWarden a dual-use tool?**
-
-- A. It runs on two platforms
-- B. It has two interfaces
-- C. It is free and paid
-- D. The same capability can defend or attack, so it builds in limits and requires authorisation
-
-**7. Why must you check your dependencies' licences?**
-
-- A. They set what you may do with the code, such as distribution and attribution conditions
-- B. Licences slow builds
-- C. Only commercial code has licences
-- D. Licences expire
-
-**8. Who is accountable for code an AI assistant wrote?**
-
-- A. The AI vendor
-- B. Nobody
-- C. The engineer who accepts it, who must verify it with tests, analysis and review
-- D. The code reviewer only
+```quiz
+{"questions": [{"q": "Which are Tuckman's stages of team development?", "options": ["Forming, storming, norming, performing", "Plan, do, check, act", "Hire, train, review, promote", "Start, sprint, release, retire"], "answer": 0, "explanation": "Storming is normal; good teams work through it."}, {"q": "What did research find to be the strongest predictor of team effectiveness?", "options": ["Team size", "Seniority", "Psychological safety", "Office layout"], "answer": 2, "explanation": "People must feel safe to admit mistakes and ask questions."}, {"q": "How many communication paths does a team of 6 have?", "options": ["6", "12", "15", "36"], "answer": 2, "explanation": "n(n - 1) / 2 = 6 x 5 / 2 = 15."}, {"q": "What does Conway's law say?", "options": ["Teams grow until they fail", "Every team needs a manager", "Code quality falls with team size", "A system's structure tends to mirror the communication structure of the organisation that builds it"], "answer": 3, "explanation": "Team structure and architecture shape each other."}, {"q": "What does the ACM/IEEE-CS Software Engineering Code of Ethics put first?", "options": ["The employer", "The public interest", "The client", "The profession"], "answer": 1, "explanation": "Engineers act consistently with the public interest."}, {"q": "What makes NetWarden a dual-use tool?", "options": ["It runs on two platforms", "It has two interfaces", "It is free and paid", "The same capability can defend or attack, so it builds in limits and requires authorisation"], "answer": 3, "explanation": "Assess systems only with written authorisation and agreed rules of engagement."}, {"q": "Why must you check your dependencies' licences?", "options": ["They set what you may do with the code, such as distribution and attribution conditions", "Licences slow builds", "Only commercial code has licences", "Licences expire"], "answer": 0, "explanation": "Copyleft licences, for example, attach conditions to distribution."}, {"q": "Who is accountable for code an AI assistant wrote?", "options": ["The AI vendor", "Nobody", "The engineer who accepts it, who must verify it with tests, analysis and review", "The code reviewer only"], "answer": 2, "explanation": "AI assistants make confident mistakes; the engineer remains accountable."}]}
+```
