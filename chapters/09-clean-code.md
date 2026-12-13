@@ -4,6 +4,8 @@ Code is read far more often than it is written: by reviewers, by teammates fixin
 
 ## Names
 
+Names are the main way code explains itself. Good names:
+
 <figure class="diagram">
 <svg viewBox="0 0 720 260" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Naming examples from bad to good. A variable d becomes elapsed_days; lst becomes open_ports; a function proc becomes fingerprint; a boolean flag becomes is_in_scope; the magic number 1024 becomes MAX_HOSTS." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -107,12 +109,10 @@ Code is read far more often than it is written: by reviewers, by teammates fixin
 <figcaption>A good name tells you why it exists, what it does, and how it is used, without a comment.</figcaption>
 </figure>
 
-Names are the main way code explains itself. Good names:
-
 - **reveal intent**: `open_ports`, not `lst`; `is_in_scope`, not `flag`;
 - use the **vocabulary of the domain**: NetWarden says `Finding`, `Severity`, `Scope`, the words the administrators used in interviews (Chapter 3);
 - are **pronounceable and searchable**: `MAX_HOSTS` can be found with a search, `1024` cannot;
-- follow **conventions**: in Python, PEP 8's `snake_case` for functions and variables, `CapWords` for classes, `UPPER_CASE` for constants;
+- follow **conventions**: in Python, Python Enhancement Proposal (PEP) 8's `snake_case` for functions and variables, `CapWords` for classes, `UPPER_CASE` for constants;
 - have length proportional to scope: `i` is fine in a three-line loop; a module-level name needs to be descriptive.
 
 Functions are named with verbs (`expand`, `identify`, `render`), classes with nouns (`Assessment`, `ScanRepository`), and booleans read as questions (`allows(address)`, `is_global`).
@@ -134,7 +134,7 @@ async def run_async(self, targets, ports) -> ScanResult:
         ...
 ```
 
-Each line is a step in the assessment, stated at the same level: expand, scan, identify, check. The details of how to expand a CIDR block or parse an SSH banner live in other functions, each with its own name and tests.
+Each line is a step in the assessment, stated at the same level: expand, scan, identify, check. The details of how to expand a CIDR block or parse a Secure Shell (SSH) banner live in other functions, each with its own name and tests.
 
 Guidelines:
 
@@ -174,6 +174,8 @@ def expand(self, targets: Iterable[str]) -> list[str]:
 If you need a long comment to explain what a block of code does, try first to make the code explain itself: extract the block into a function whose name is the comment.
 
 ## Error handling
+
+Good error handling separates **expected conditions** from **unexpected failures**:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 290" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Error handling across NetWarden&#x27;s layers. Deep in the domain, Scope raises ScopeError and parse_ports raises ValueError. The engine lets them propagate. Only at the boundary, the cli main function, are they caught and turned into a readable message and exit status 2. Network errors during a probe are expected and handled locally: the port is simply closed." xmlns="http://www.w3.org/2000/svg">
@@ -291,8 +293,6 @@ If you need a long comment to explain what a block of code does, try first to ma
 <figcaption>Expected conditions are handled where they occur; unexpected ones travel up to a boundary that can report them.</figcaption>
 </figure>
 
-Good error handling separates **expected conditions** from **unexpected failures**:
-
 - A closed port is expected; the scanner handles `OSError` and timeouts locally by reporting the port as closed.
 - An out-of-scope target is a user error; the domain raises a specific exception, `ScopeError`, with a message that names the address.
 - At the **boundary**, `cli.main()` catches the known exception types and turns them into a clear message and exit status 2. It does not catch everything: an unexpected `TypeError` should crash loudly with a traceback, because it is a bug.
@@ -306,6 +306,8 @@ Practices:
 - **Use exit codes** consistently for command-line tools: NetWarden documents 0 (fine), 1 (findings at or above the threshold), and 2 (error), so scripts can rely on them.
 
 ## Types
+
+Python is dynamically typed, but **type hints** (PEP 484) plus a **static type checker** such as mypy catch whole classes of errors before the code runs: misspelled attributes, wrong argument types, forgotten `None` checks. NetWarden runs mypy in **strict** mode, which requires annotations everywhere. Types also make code self-documenting and make editors' completion and automated refactoring far more reliable.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 220" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Type hints and a static type checker find a class of bugs before the code runs. Example: worst() is declared to return Severity or None, so comparing its result directly with Severity.HIGH is reported by mypy as an unsupported operation on None, before the code ever runs." xmlns="http://www.w3.org/2000/svg">
@@ -385,8 +387,6 @@ Practices:
 <figcaption>Types are documentation that a tool checks. They also make editors' completion and refactoring far more reliable.</figcaption>
 </figure>
 
-Python is dynamically typed, but **type hints** (PEP 484) plus a **static type checker** such as mypy catch whole classes of errors before the code runs: misspelled attributes, wrong argument types, forgotten `None` checks. NetWarden runs mypy in **strict** mode, which requires annotations everywhere. Types also make code self-documenting and make editors' completion and automated refactoring far more reliable.
-
 Other ways to make illegal states unrepresentable:
 
 - `Enum` for fixed sets of values (`Severity`) instead of strings;
@@ -394,6 +394,8 @@ Other ways to make illegal states unrepresentable:
 - `Protocol` for interfaces (`Check`, `Reporter`).
 
 ## Formatting, linting and the toolchain
+
+Arguments about formatting waste review time. Choose a formatter and let it decide. NetWarden configures **ruff** in `pyproject.toml`:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 230" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The local quality toolchain, run automatically by a pre-commit hook before each commit and again in CI: a formatter rewrites layout, a linter such as ruff finds bugs and style problems, a type checker such as mypy finds type errors, and pytest runs the tests." xmlns="http://www.w3.org/2000/svg">
@@ -514,8 +516,6 @@ Other ways to make illegal states unrepresentable:
 </svg>
 <figcaption>Automate every rule that can be automated. Every rule left to memory will be broken.</figcaption>
 </figure>
-
-Arguments about formatting waste review time. Choose a formatter and let it decide. NetWarden configures **ruff** in `pyproject.toml`:
 
 ```toml
 [tool.ruff]

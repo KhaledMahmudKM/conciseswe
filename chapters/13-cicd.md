@@ -36,6 +36,8 @@ The same file configures the tools (`[tool.pytest.ini_options]`, `[tool.ruff]`, 
 
 ### Managing dependencies
 
+A **dependency** is code you did not write but rely on. Good practice:
+
 <figure class="diagram">
 <svg viewBox="0 0 720 260" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Dependency management. pyproject.toml declares NetWarden&#x27;s dependencies: none at run time and pinned development tools. Dependabot checks monthly for new versions of the tools and GitHub Actions and opens a pull request for each update; CI tests the update; a human reviews and merges it." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -170,8 +172,6 @@ The same file configures the tools (`[tool.pytest.ini_options]`, `[tool.ruff]`, 
 </svg>
 <figcaption>Unpinned dependencies make yesterday's green build fail today for no visible reason.</figcaption>
 </figure>
-
-A **dependency** is code you did not write but rely on. Good practice:
 
 - **Declare** every dependency in one place, separating run-time from development dependencies.
 - **Pin** exact versions (or use a lock file, such as one produced by `pip-tools`, `uv` or Poetry) so builds are **reproducible**.
@@ -331,6 +331,8 @@ The tool is the easy part. The practice requires:
 
 ### NetWarden's pipeline
 
+GitHub Actions runs **workflows** defined in YAML Ain't Markup Language (YAML) files in `.github/workflows/`. A workflow has **triggers** (`on:`), **jobs** that run on fresh virtual machines, and **steps** within each job, which either run shell commands or use reusable **actions**. NetWarden's workflow, `netwarden.yml`, in full:
+
 <figure class="diagram">
 <svg viewBox="0 0 720 330" style="width:100%;height:auto;max-width:720px" role="img" aria-label="NetWarden&#x27;s GitHub Actions pipeline. Triggered by a push to main or a pull request that touches netwarden. Job lint: checkout, set up Python 3.13, install, ruff check, mypy. Job test, after lint, runs in a matrix on Python 3.11, 3.12 and 3.13: pytest with coverage, failing under 90 percent. Job package, after test: build the wheel, upload it as an artifact, build the container image and run a smoke test." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -474,8 +476,6 @@ The tool is the easy part. The practice requires:
 <figcaption>Jobs run on fresh virtual machines. The matrix runs the same tests on three Python versions in parallel.</figcaption>
 </figure>
 
-GitHub Actions runs **workflows** defined in YAML files in `.github/workflows/`. A workflow has **triggers** (`on:`), **jobs** that run on fresh virtual machines, and **steps** within each job, which either run shell commands or use reusable **actions**. NetWarden's workflow, `netwarden.yml`, in full:
-
 ```yaml
 name: NetWarden CI
 
@@ -546,6 +546,8 @@ Points to notice:
 With **branch protection** requiring these checks to pass before merging, `main` is always in a releasable state.
 
 ## Continuous delivery and deployment
+
+**Continuous delivery** means every change that passes the pipeline is **releasable**: packaged, deployed automatically to test environments, and one decision away from production. **Continuous deployment** goes further and releases every passing change automatically. Jez Humble and David Farley's book *Continuous Delivery* (2010) set out the principles; the central one is that releasing should be boring.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Continuous integration, delivery and deployment. Continuous integration automatically builds and tests every change. Continuous delivery also packages it and deploys it automatically to test and staging environments, so it is always ready to release, with a manual decision to go to production. Continuous deployment removes the manual step: every change that passes goes to production." xmlns="http://www.w3.org/2000/svg">
@@ -687,8 +689,6 @@ With **branch protection** requiring these checks to pass before merging, `main`
 </svg>
 <figcaption>All three rely on the same thing: a fast, trustworthy, automated pipeline.</figcaption>
 </figure>
-
-**Continuous delivery** means every change that passes the pipeline is **releasable**: packaged, deployed automatically to test environments, and one decision away from production. **Continuous deployment** goes further and releases every passing change automatically. Jez Humble and David Farley's book *Continuous Delivery* (2010) set out the principles; the central one is that releasing should be boring.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 230" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Build once, deploy many. The pipeline builds one immutable artifact, the netwarden wheel and container image tagged with the commit hash, and promotes the same artifact through test, staging and production. Only configuration differs between environments." xmlns="http://www.w3.org/2000/svg">
@@ -841,6 +841,8 @@ With **branch protection** requiring these checks to pass before merging, `main`
 
 ## Versioning and releases
 
+**Semantic Versioning** (SemVer) encodes compatibility in the version number. NetWarden's "public API" for SemVer purposes is its command-line interface and its JSON report format; a change that breaks a script parsing the JSON is a major change. Releases are recorded in `CHANGELOG.md` using the **Keep a Changelog** format, with sections such as Added, Changed, Fixed and Removed per version.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Semantic versioning: MAJOR.MINOR.PATCH. Increment PATCH for backward-compatible bug fixes, such as 1.0.1 fixing ProFTPD letter versions; MINOR for backward-compatible new features, such as 1.1.0 adding a CSV report; MAJOR for incompatible changes, such as 2.0.0 changing the JSON report format." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -950,8 +952,6 @@ With **branch protection** requiring these checks to pass before merging, `main`
 </svg>
 <figcaption>A version number is a promise about compatibility. Conventional Commits let tools compute the next one.</figcaption>
 </figure>
-
-**Semantic Versioning** (SemVer) encodes compatibility in the version number. NetWarden's "public API" for SemVer purposes is its command-line interface and its JSON report format; a change that breaks a script parsing the JSON is a major change. Releases are recorded in `CHANGELOG.md` using the **Keep a Changelog** format, with sections such as Added, Changed, Fixed and Removed per version.
 
 A release is then a short, scripted sequence:
 

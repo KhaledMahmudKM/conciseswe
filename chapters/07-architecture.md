@@ -4,6 +4,8 @@
 
 ## What drives architecture
 
+A surprising fact about architecture is that **functional requirements barely constrain it**. NetWarden's features could be built as one script, as a layered program, or as a dozen microservices. What separates those options is **quality attributes**: performance, security, modifiability, availability, usability, and the rest of the ISO 25010 list from Chapter 1. Constraints (language, budget, regulation) and context (team size, skills, deadline) narrow the choice further.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 260" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Architecture drivers. Functional requirements, quality attribute requirements, constraints and the team&#x27;s context feed the architecture, which is a set of structures plus the decisions and rationale behind them. Quality attributes such as performance, security and modifiability shape it most." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -155,8 +157,6 @@
 </svg>
 <figcaption>Most systems could meet their functional requirements with many architectures. Quality attributes decide which one.</figcaption>
 </figure>
-
-A surprising fact about architecture is that **functional requirements barely constrain it**. NetWarden's features could be built as one script, as a layered program, or as a dozen microservices. What separates those options is **quality attributes**: performance, security, modifiability, availability, usability, and the rest of the ISO 25010 list from Chapter 1. Constraints (language, budget, regulation) and context (team size, skills, deadline) narrow the choice further.
 
 ### Quality attribute scenarios
 
@@ -512,6 +512,8 @@ An **architectural style** (or pattern) is a named arrangement of components and
 
 ### Layered architecture
 
+NetWarden is organised in four layers. The key rule is the direction of dependencies: `cli.py` may import anything; `models.py` imports nothing from NetWarden at all. The rule can be checked automatically with tools such as `import-linter`, turning an architectural decision into a test that fails in CI if someone breaks it, a so-called **fitness function**.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 320" style="width:100%;height:auto;max-width:720px" role="img" aria-label="NetWarden as a layered architecture. Presentation: cli.py. Application: engine.Assessment and events. Domain: models, scope, checks, fingerprint and knowledge. Infrastructure: scanner, report and store. Dependencies point downward or inward; the domain never imports the presentation layer." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -649,8 +651,6 @@ An **architectural style** (or pattern) is a named arrangement of components and
 </svg>
 <figcaption>Layers organise code by level of abstraction. Each layer can be understood using only the layers below it.</figcaption>
 </figure>
-
-NetWarden is organised in four layers. The key rule is the direction of dependencies: `cli.py` may import anything; `models.py` imports nothing from NetWarden at all. The rule can be checked automatically with tools such as `import-linter`, turning an architectural decision into a test that fails in CI if someone breaks it, a so-called **fitness function**.
 
 ### Ports and adapters
 
@@ -798,6 +798,8 @@ The core defines **ports**, interfaces describing what it needs (a scanner, a so
 
 ### Pipe and filter
 
+Inside the core, an assessment is a pipeline: each stage transforms the output of the previous one. The pipeline view explains why NetWarden's stages are easy to test separately: each has a clear input and output type.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 200" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Pipe and filter. Data flows through independent filters connected by pipes: targets go through scope, which emits addresses; discovery emits hosts with banners; fingerprinting emits identified services; checks emit findings; and reporting emits text. Unix shell pipelines are the classic example." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -931,9 +933,9 @@ The core defines **ports**, interfaces describing what it needs (a scanner, a so
 <figcaption>Filters know nothing about each other, only about the data format that flows between them.</figcaption>
 </figure>
 
-Inside the core, an assessment is a pipeline: each stage transforms the output of the previous one. The pipeline view explains why NetWarden's stages are easy to test separately: each has a clear input and output type.
-
 ## Monolith or microservices?
+
+NetWarden is a **modular monolith**: one deployable program, internally divided into well-separated modules. This is the right starting point for almost every new system. A large organisation might eventually need scanner workers in many network segments, scheduled scans, a web dashboard, and notifications, at which point some modules could become **services** communicating through a message queue. The modular structure makes that split possible; it does not make it free. Microservices trade the complexity inside one program for the complexity of a distributed system: network failures, partial outages, data consistency across services, and much more operational work (Chapter 14). Fowler's advice, "monolith first", is widely shared.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 330" style="width:100%;height:auto;max-width:720px" role="img" aria-label="NetWarden today and at scale. Today: one process, a modular monolith with a command-line interface and a SQLite file. At scale, for a large organisation: a web UI and API service, a scheduler, a message queue feeding many scanner workers placed in different network segments, a results service with PostgreSQL, and a notification service, each deployed independently." xmlns="http://www.w3.org/2000/svg">
@@ -1074,8 +1076,6 @@ Inside the core, an assessment is a pipeline: each stage transforms the output o
 </svg>
 <figcaption>Start with a well-structured monolith; split out services only when a real need, such as scale or team independence, appears.</figcaption>
 </figure>
-
-NetWarden is a **modular monolith**: one deployable program, internally divided into well-separated modules. This is the right starting point for almost every new system. A large organisation might eventually need scanner workers in many network segments, scheduled scans, a web dashboard, and notifications, at which point some modules could become **services** communicating through a message queue. The modular structure makes that split possible; it does not make it free. Microservices trade the complexity inside one program for the complexity of a distributed system: network failures, partial outages, data consistency across services, and much more operational work (Chapter 14). Fowler's advice, "monolith first", is widely shared.
 
 ## Evaluating architecture
 
@@ -1408,7 +1408,7 @@ In agile teams, architecture is not a phase done once by a separate person. It *
 
 - Architecture is the set of **structures** and **decisions** that are expensive to change.
 - **Quality attributes**, not functions, drive it; write them as **scenarios** with measurable responses.
-- Common styles: **layered**, **client-server**, **MVC**, **pipe and filter**, **event-driven**, **microservices**; real systems combine them.
+- Common styles: **layered**, **client-server**, **Model-View-Controller (MVC)**, **pipe and filter**, **event-driven**, **microservices**; real systems combine them.
 - **Ports and adapters** keep the core independent of technology, which makes it testable and adaptable.
 - Start with a **modular monolith**; split into services only for a real need.
 - Evaluate with scenario-based methods such as **ATAM** and a **utility tree**.

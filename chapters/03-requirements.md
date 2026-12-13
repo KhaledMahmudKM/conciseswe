@@ -4,6 +4,8 @@ A **requirement** is a statement of something a system must do, or a quality it 
 
 ## The process
 
+Where do requirements come from? Rarely from a customer handing over a finished list. In practice they are discovered and negotiated: someone draws needs out of the stakeholders, resolves the conflicts between them, writes the result down, and checks that it is right. That work is called **requirements engineering**, and it runs as a repeating process, not a single collection step. The diagram shows its main activities, with requirements management controlling change and traceability throughout.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 262" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The requirements engineering process: elicitation discovers needs from stakeholders; analysis resolves conflicts, prioritises and models; specification writes the requirements down; validation checks that they are right. The activities repeat, and requirements management controls changes and traceability throughout." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -283,6 +285,10 @@ A **power and interest grid** decides how much attention each group needs. Stake
 
 ## Kinds and levels of requirements
 
+Requirements exist at several **levels**. **Business requirements** state why the organisation wants the system. **User requirements** state what users need to accomplish, often as user stories or use cases. **System requirements** state precisely what the software shall do and how well.
+
+To make requirements easy to refer to, NetWarden gives each one a short ID, and the diagrams in this chapter use these IDs. **User stories** are numbered **US-1**, **US-2**, and so on. System requirements use the prefix **NW** for a NetWarden requirement, followed by **SR** for a safety requirement, **FR** for a functional requirement, or **NFR** for a non-functional requirement, and then a number. So US-4 names a user story, NW-SR-1 is NetWarden's first safety requirement, and NW-FR-4 its fourth functional one.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 310" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Levels of requirements with NetWarden examples. Business requirement: reduce the number of known-vulnerable services in the lab network. User requirement: as an administrator I want known vulnerabilities flagged with severity. System requirements split into functional, such as NW-FR-4, report CVE, CVSS and severity, and non-functional, such as NW-NFR-1, a /24 network in under 60 seconds." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -388,10 +394,8 @@ A **power and interest grid** decides how much attention each group needs. Stake
 <figcaption>Business goals justify user needs; user needs justify what the system shall do.</figcaption>
 </figure>
 
-Requirements exist at several **levels**. **Business requirements** state why the organisation wants the system. **User requirements** state what users need to accomplish, often as user stories or use cases. **System requirements** state precisely what the software shall do and how well.
-
 <figure class="diagram">
-<svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Functional requirements say what the system does; non-functional requirements say how well, and constrain how it is built. Non-functional categories include performance, security, reliability, usability, maintainability, portability, and constraints such as law, standards and budget." xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 286" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Functional requirements say what the system does; non-functional requirements say how well, and constrain how it is built. Non-functional categories include performance, security, reliability, usability, maintainability, portability, and constraints such as law, standards and budget." xmlns="http://www.w3.org/2000/svg">
 <style>
 .s3d{ font-family:var(--sans),sans-serif; }
 .s3d .box{ fill:var(--bg-soft); stroke:var(--border); stroke-width:1.5; }
@@ -463,33 +467,34 @@ Requirements exist at several **levels**. **Business requirements** state why th
 </style>
 <defs><marker id="s3d-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker><marker id="s3d-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--accent)"/></marker><marker id="s3d-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-faint)"/></marker><marker id="s3d-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="var(--bg)" stroke="var(--text-dim)" stroke-width="1.3"/></marker><marker id="s3d-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="var(--text-dim)" stroke-width="1.4"/></marker><marker id="s3d-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-dim)"/></marker><marker id="s3d-dia" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 5 L8 1 L15 5 L8 9 z" fill="var(--text-dim)"/></marker><marker id="s3d-odia" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 5 L8 1 L15 5 L8 9 z" fill="var(--bg)" stroke="var(--text-dim)" stroke-width="1.2"/></marker><marker id="s3d-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#378ADD"/></marker><marker id="s3d-coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#D85A30"/></marker></defs>
 <g class="s3d">
-<rect x="20" y="20" width="250" height="200" rx="7" class="k-blue"/>
-<text x="145.0" y="58.5" text-anchor="middle" class="kb-blue">functional</text>
-<text x="145.0" y="80.5" text-anchor="middle" class="ks-blue">what it does</text>
-<text x="145.0" y="102.5" text-anchor="middle" class="ks-blue"></text>
-<text x="145.0" y="124.5" text-anchor="middle" class="ks-blue">accept CIDR targets</text>
-<text x="145.0" y="146.5" text-anchor="middle" class="ks-blue">detect open ports</text>
-<text x="145.0" y="168.5" text-anchor="middle" class="ks-blue">report CVEs</text>
-<text x="145.0" y="190.5" text-anchor="middle" class="ks-blue">compare scans</text>
-<rect x="290" y="20" width="200" height="58" rx="7" class="k-coral"/>
-<text x="390.0" y="44.5" text-anchor="middle" class="kb-coral">performance</text>
-<text x="390.0" y="62.5" text-anchor="middle" class="ks-coral">60 s per /24</text>
-<rect x="500" y="20" width="200" height="58" rx="7" class="k-coral"/>
-<text x="600.0" y="44.5" text-anchor="middle" class="kb-coral">security</text>
-<text x="600.0" y="62.5" text-anchor="middle" class="ks-coral">scope enforced</text>
-<rect x="290" y="88" width="200" height="58" rx="7" class="k-coral"/>
-<text x="390.0" y="112.5" text-anchor="middle" class="kb-coral">reliability</text>
-<text x="390.0" y="130.5" text-anchor="middle" class="ks-coral">no crash on bad banners</text>
-<rect x="500" y="88" width="200" height="58" rx="7" class="k-coral"/>
-<text x="600.0" y="112.5" text-anchor="middle" class="kb-coral">usability</text>
-<text x="600.0" y="130.5" text-anchor="middle" class="ks-coral">demo in 5 minutes</text>
-<rect x="290" y="156" width="200" height="58" rx="7" class="k-coral"/>
-<text x="390.0" y="180.5" text-anchor="middle" class="kb-coral">maintainability</text>
-<text x="390.0" y="198.5" text-anchor="middle" class="ks-coral">90% coverage</text>
-<rect x="500" y="156" width="200" height="58" rx="7" class="k-coral"/>
-<text x="600.0" y="180.5" text-anchor="middle" class="kb-coral">portability</text>
-<text x="600.0" y="198.5" text-anchor="middle" class="ks-coral">3 operating systems</text>
-<text x="500" y="236" text-anchor="middle" class="kh-coral">non-functional: how well, and under which constraints</text>
+<rect x="20" y="20" width="250" height="246" rx="7" class="k-blue"/>
+<text x="145.0" y="52" text-anchor="middle" class="kb-blue">functional</text>
+<text x="145.0" y="72" text-anchor="middle" class="ks-blue">what it does</text>
+<text x="145.0" y="126" text-anchor="middle" class="ks-blue">accept CIDR targets</text>
+<text x="145.0" y="158" text-anchor="middle" class="ks-blue">detect open ports</text>
+<text x="145.0" y="190" text-anchor="middle" class="ks-blue">report CVEs</text>
+<text x="145.0" y="222" text-anchor="middle" class="ks-blue">compare scans</text>
+<rect x="290" y="20" width="410" height="246" rx="7" class="box"/>
+<text x="495" y="52" text-anchor="middle" class="kb-coral">non-functional</text>
+<text x="495" y="72" text-anchor="middle" class="ks-coral">how well, and under which constraints</text>
+<rect x="300" y="92" width="184" height="50" rx="7" class="k-coral"/>
+<text x="392" y="117" text-anchor="middle" class="kb-coral">performance</text>
+<text x="392" y="135" text-anchor="middle" class="ks-coral">60 s per /24</text>
+<rect x="492" y="92" width="184" height="50" rx="7" class="k-coral"/>
+<text x="584" y="117" text-anchor="middle" class="kb-coral">security</text>
+<text x="584" y="135" text-anchor="middle" class="ks-coral">scope enforced</text>
+<rect x="300" y="152" width="184" height="50" rx="7" class="k-coral"/>
+<text x="392" y="177" text-anchor="middle" class="kb-coral">reliability</text>
+<text x="392" y="195" text-anchor="middle" class="ks-coral">no crash on bad banners</text>
+<rect x="492" y="152" width="184" height="50" rx="7" class="k-coral"/>
+<text x="584" y="177" text-anchor="middle" class="kb-coral">usability</text>
+<text x="584" y="195" text-anchor="middle" class="ks-coral">demo in 5 minutes</text>
+<rect x="300" y="212" width="184" height="50" rx="7" class="k-coral"/>
+<text x="392" y="237" text-anchor="middle" class="kb-coral">maintainability</text>
+<text x="392" y="255" text-anchor="middle" class="ks-coral">90% coverage</text>
+<rect x="492" y="212" width="184" height="50" rx="7" class="k-coral"/>
+<text x="584" y="237" text-anchor="middle" class="kb-coral">portability</text>
+<text x="584" y="255" text-anchor="middle" class="ks-coral">3 operating systems</text>
 </g>
 </svg>
 <figcaption>Non-functional requirements are often the hardest to change later: they shape the whole architecture.</figcaption>
@@ -499,12 +504,14 @@ System requirements are either **functional** (behaviour: inputs, outputs, rules
 
 | Vague | Measurable (NetWarden) |
 |---|---|
-| The scan should be fast | NW-NFR-1: a /24 network on the 17 default ports shall complete in under 60 s on a LAN |
+| The scan should be fast | NW-NFR-1: a /24 network on the 17 default ports shall complete in under 60 s on a local area network (LAN) |
 | The tool should be safe | NW-SR-1: the system shall refuse any target outside the authorised scope, before sending any packet |
 | It should be easy to use | NW-NFR-5: a first-time user can run the demo scan following the README in under 5 minutes |
 | The code should be maintainable | NW-NFR-4: adding a check requires one new class and no engine changes; coverage at least 90% |
 
 ## Elicitation
+
+People are not good at listing their requirements on demand. They forget things that seem obvious, describe solutions instead of problems ("add a button that exports to Excel"), and disagree with each other. Good elicitation combines techniques: **interviews** for depth, **workshops** to reach agreement, **observation** to see what people really do, **questionnaires** for breadth, **prototypes** to get reactions to something concrete, and **document analysis** for rules and existing behaviour.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Elicitation techniques: interviews, workshops, observation of people at work, questionnaires, prototypes and mock-ups, and analysis of existing documents and systems, each with what it is good at." xmlns="http://www.w3.org/2000/svg">
@@ -650,8 +657,6 @@ System requirements are either **functional** (behaviour: inputs, outputs, rules
 <figcaption>Use several techniques: people cannot always say what they need, and they rarely mention what seems obvious to them.</figcaption>
 </figure>
 
-People are not good at listing their requirements on demand. They forget things that seem obvious, describe solutions instead of problems ("add a button that exports to Excel"), and disagree with each other. Good elicitation combines techniques: **interviews** for depth, **workshops** to reach agreement, **observation** to see what people really do, **questionnaires** for breadth, **prototypes** to get reactions to something concrete, and **document analysis** for rules and existing behaviour.
-
 NetWarden's requirements came from interviews with two network administrators and a security manager, observation of how they currently ran ad hoc `nmap` scans and copied results into spreadsheets, and a workshop that produced the scope rule after a story about an intern who once scanned a neighbouring organisation's network by mistyping a subnet. That story became NW-SR-1, the most important requirement in the system.
 
 ## Writing requirements
@@ -669,7 +674,7 @@ Traditional specifications use one sentence per requirement, with **shall** for 
 | **Necessary** | Traces to a need | "Support Gopher" | (delete it) |
 | **Appropriate** | Right level of detail: says what, not how | "Use a SQLite table" | "Store scan results between runs" |
 
-NetWarden's specification excerpt, `docs/requirements.md`, follows this format, with a column linking each requirement to the test that verifies it.
+NetWarden's specification excerpt, `docs/requirements.md`, is its software requirements specification (SRS) in miniature, and follows this format, with a column linking each requirement to the test that verifies it.
 
 ### User stories
 
@@ -791,11 +796,11 @@ Agile teams usually express user requirements as **user stories**: *As a* role, 
 
 A story is deliberately short; it is a placeholder for a conversation. The **acceptance criteria** record what the conversation decided and become tests. Writing them in the **Given, When, Then** style of behaviour-driven development (BDD) makes them readable by stakeholders and executable by tools such as `behave` or `pytest-bdd`.
 
-Bill Wake's **INVEST** criteria describe a good story: **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall, and **T**estable. A story too large for one sprint is an **epic** and must be split, for example by workflow step, by data type, or by happy path first and error handling later.
+Bill Wake's **Independent, Negotiable, Valuable, Estimable, Small and Testable (INVEST)** criteria describe a good story: **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall, and **T**estable. A story too large for one sprint is an **epic** and must be split, for example by workflow step, by data type, or by happy path first and error handling later.
 
 ### Use cases
 
-A **use case** describes how an actor uses the system to reach a goal, including what can go wrong. Ivar Jacobson introduced use cases in the late 1980s, and they became part of UML.
+A **use case** describes how an actor uses the system to reach a goal, including what can go wrong. Ivar Jacobson introduced use cases in the late 1980s, and they became part of Unified Modeling Language (UML).
 
 <figure class="diagram">
 <svg viewBox="0 0 720 420" style="width:100%;height:auto;max-width:720px" role="img" aria-label="UML use case diagram for NetWarden. Inside the system boundary: run assessment, which includes check scope and discover services, and is extended by fail pipeline on findings; manage scope; start practice targets; view report; compare scans. Actors: administrator (run assessment, manage scope, start practice targets, view report), security manager (view report, compare scans), CI pipeline (run assessment). Target host is a secondary actor of discover services." xmlns="http://www.w3.org/2000/svg">
@@ -926,7 +931,7 @@ The diagram gives an overview; the real content is the **use case specification*
 
 | Field | Run assessment (UC-1) |
 |---|---|
-| Primary actor | Administrator (or CI pipeline) |
+| Primary actor | Administrator (or continuous integration (CI) pipeline) |
 | Goal | Know which services on authorised targets are exposed or vulnerable |
 | Preconditions | A scope file exists; the administrator is authorised to assess the targets |
 | Main success scenario | 1. Administrator gives targets, scope file and ports. 2. System checks every target against the scope. 3. System discovers open services. 4. System identifies products and versions. 5. System runs the checks. 6. System saves the results and shows the report. |

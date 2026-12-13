@@ -4,6 +4,8 @@ Testing finds problems in a product that already exists. **Quality assurance** (
 
 ## Quality assurance and quality control
 
+Quality is not one activity but two, and they are easily confused. One works on the process, to stop defects being created; the other works on the product, to catch the defects that slip through. The diagram places testing within them, and the table compares the two.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 230" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Quality assurance, quality control and testing. Quality assurance is process-oriented and preventive: standards, reviews, definitions of done, training, audits. Quality control is product-oriented and detective: inspections, testing, static analysis of the actual work products. Testing is one quality control activity." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -111,9 +113,11 @@ Testing finds problems in a product that already exists. **Quality assurance** (
 | Examples | Coding standards, definition of done, training, process audits, retrospectives | Reviews, inspections, static analysis, testing |
 | Who | Everyone, supported by QA specialists | Everyone, supported by testers |
 
-Organisations formalise QA with standards such as **ISO 9001** (quality management systems in general) and maturity models such as **CMMI**, which rate how defined, measured and continuously improved a development process is. Agile teams achieve much of the same through small practices done consistently: the definition of done, reviews, automated checks, and retrospectives.
+Organisations formalise QA with standards such as **ISO 9001** (quality management systems in general) and maturity models such as **Capability Maturity Model Integration (CMMI)**, which rate how defined, measured and continuously improved a development process is. Agile teams achieve much of the same through small practices done consistently: the definition of done, reviews, automated checks, and retrospectives.
 
 ## Reviews and inspections
+
+Reviews are the oldest quality technique and still one of the most cost-effective, because they find defects in requirements, designs and code **before** they become failures, and they find kinds of defects that tests do not: unclear names, missing requirements, security weaknesses, duplicated logic. Their formality ranges widely:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 230" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Fagan inspection: planning, overview, individual preparation with a checklist, an inspection meeting led by a moderator that logs defects but does not fix them, rework by the author, and follow-up to verify the fixes and collect data." xmlns="http://www.w3.org/2000/svg">
@@ -264,8 +268,6 @@ Organisations formalise QA with standards such as **ISO 9001** (quality manageme
 </svg>
 <figcaption>Michael Fagan, IBM, 1976. Inspections remain common in safety-critical work.</figcaption>
 </figure>
-
-Reviews are the oldest quality technique and still one of the most cost-effective, because they find defects in requirements, designs and code **before** they become failures, and they find kinds of defects that tests do not: unclear names, missing requirements, security weaknesses, duplicated logic. Their formality ranges widely:
 
 | Type | Formality | Typical use |
 |---|---|---|
@@ -428,6 +430,8 @@ Process metrics, such as lead time, deployment frequency, change failure rate an
 
 ## Managing defects
 
+A good defect report contains: a short summary, steps to reproduce, expected and actual results, environment (version, operating system, Python version), evidence (logs, output), and **severity** (impact) as opposed to **priority** (order of fixing). A cosmetic typo in the report title may have low severity and high priority before a demo; a crash on IPv6 targets may have high severity and low priority if nobody scans IPv6 yet.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The lifecycle of a defect report: new, triaged with a severity and priority, assigned, in progress, fixed with a regression test, verified and closed. A verified failure reopens it. Triage may also close it as duplicate, won&#x27;t fix, or cannot reproduce." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -586,8 +590,6 @@ Process metrics, such as lead time, deployment frequency, change failure rate an
 <figcaption>Every bug fix comes with a test that reproduces the bug, so it cannot silently come back (a regression test).</figcaption>
 </figure>
 
-A good defect report contains: a short summary, steps to reproduce, expected and actual results, environment (version, operating system, Python version), evidence (logs, output), and **severity** (impact) as opposed to **priority** (order of fixing). A cosmetic typo in the report title may have low severity and high priority before a demo; a crash on IPv6 targets may have high severity and low priority if nobody scans IPv6 yet.
-
 Two habits turn defects into improvements:
 
 - **Every fix gets a regression test** that fails before the fix and passes after it.
@@ -596,6 +598,8 @@ Two habits turn defects into improvements:
 ## Secure development
 
 ### Security across the lifecycle
+
+A **secure software development lifecycle** (SSDLC) adds a security activity to every phase. Well-known frameworks include Microsoft's Security Development Lifecycle (SDL), the Open Worldwide Application Security Project (OWASP) Software Assurance Maturity Model (SAMM), and National Institute of Standards and Technology (NIST)'s **Secure Software Development Framework** (SSDF, SP 800-218), which US government suppliers are expected to follow.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 290" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Security activities across the lifecycle. Requirements: security requirements and abuse cases. Design: threat modelling. Implementation: secure coding standards, static analysis and code review. Testing: security tests, dependency scanning, fuzzing. Release: software bill of materials and signed artifacts. Operations: monitoring, patching and incident response." xmlns="http://www.w3.org/2000/svg">
@@ -774,8 +778,6 @@ Two habits turn defects into improvements:
 <figcaption>Security is not a phase at the end. Each activity has a security counterpart.</figcaption>
 </figure>
 
-A **secure software development lifecycle** (SSDLC) adds a security activity to every phase. Well-known frameworks include Microsoft's Security Development Lifecycle (SDL), the OWASP Software Assurance Maturity Model (SAMM), and NIST's **Secure Software Development Framework** (SSDF, SP 800-218), which US government suppliers are expected to follow.
-
 ### Security requirements and abuse cases
 
 Use cases describe what users want to do; **abuse cases** describe what an attacker or a careless user might do, and turn into requirements:
@@ -789,7 +791,7 @@ Use cases describe what users want to do; **abuse cases** describe what an attac
 
 ### Threat modelling
 
-**Threat modelling** asks, during design: what are we building, what can go wrong, what are we going to do about it, and did we do a good job? (Adam Shostack's four questions). A common method draws a **data flow diagram** with **trust boundaries** and walks each element through Microsoft's **STRIDE** categories.
+**Threat modelling** asks, during design: what are we building, what can go wrong, what are we going to do about it, and did we do a good job? (Adam Shostack's four questions). A common method draws a **data flow diagram** with **trust boundaries** and walks each element through Microsoft's **Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege (STRIDE)** categories.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 340" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Data flow diagram of NetWarden for threat modelling. The administrator gives commands to the NetWarden process. NetWarden reads the scope file and the knowledge base, writes the history database and report files, and exchanges TCP traffic with target hosts across a trust boundary. Data from targets, such as banners, is untrusted. STRIDE threats are marked: spoofing and elevation from banners, tampering with the scope file, information disclosure from reports and the database, denial of service against the network." xmlns="http://www.w3.org/2000/svg">
@@ -979,7 +981,7 @@ def test_html_report_escapes_banners():
 
 ### Secure coding
 
-The **OWASP Top 10** lists the most critical web application security risks, and the **CWE Top 25** the most dangerous software weaknesses. Most share a few root causes, which give the core secure coding rules:
+The **OWASP Top 10** lists the most critical web application security risks, and the **Common Weakness Enumeration (CWE) Top 25** the most dangerous software weaknesses. Most share a few root causes, which give the core secure coding rules:
 
 - **Treat all input as untrusted**: validate it (allowlists over blocklists) at trust boundaries; NetWarden validates targets with `ipaddress` and ports with `parse_ports`.
 - **Encode output for its context**: HTML-escape for HTML, parameterise SQL. `store.py` uses `?` placeholders, never string formatting, so a finding title containing `'; DROP TABLE scans; --` is harmless.
@@ -989,6 +991,8 @@ The **OWASP Top 10** lists the most critical web application security risks, and
 - **Least privilege**: no root needed for a connect scan; the container runs as an unprivileged user.
 
 ### The software supply chain
+
+Modern software is mostly other people's code. Attacks on the supply chain, such as malicious packages with names similar to popular ones, compromised maintainer accounts, or poisoned build systems, have grown sharply. Defences:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The software supply chain. NetWarden&#x27;s runtime has no third-party dependencies, but its development tools do: pytest, ruff, mypy and pytest-cov, which pull in their own transitive dependencies, plus the Python base image and GitHub Actions. Defences: pin versions, scan with pip-audit, generate an SBOM, update with Dependabot, and review new dependencies." xmlns="http://www.w3.org/2000/svg">
@@ -1126,13 +1130,11 @@ The **OWASP Top 10** lists the most critical web application security risks, and
 <figcaption>Most code you ship was written by someone else. Know what it is and keep it patched.</figcaption>
 </figure>
 
-Modern software is mostly other people's code. Attacks on the supply chain, such as malicious packages with names similar to popular ones, compromised maintainer accounts, or poisoned build systems, have grown sharply. Defences:
-
 - Minimise dependencies; NetWarden's runtime has **none** (ADR-0001).
 - **Pin versions** and update deliberately (Dependabot, Chapter 13).
 - Scan for known vulnerabilities: `pip-audit` reports none for NetWarden's development dependencies.
-- Generate a **software bill of materials** (SBOM) in the CycloneDX or SPDX format, so users know what is inside.
-- Protect the build: the **SLSA** framework describes levels of build integrity, from a scripted build to signed, verifiable provenance.
+- Generate a **software bill of materials** (SBOM) in the CycloneDX or Software Package Data Exchange (SPDX) format, so users know what is inside.
+- Protect the build: the **Supply-chain Levels for Software Artifacts (SLSA)** framework describes levels of build integrity, from a scripted build to signed, verifiable provenance.
 
 ### Responsible disclosure
 
@@ -1147,7 +1149,7 @@ A security tool's project should say how to report vulnerabilities in it. A `SEC
 
 ## Summary
 
-- **QA** prevents defects through process; **QC** detects them in products; testing is one QC activity.
+- **QA** prevents defects through process; **quality control (QC)** detects them in products; testing is one QC activity.
 - **Reviews and inspections** find defects early, including kinds tests miss; use **checklists**.
 - **Static analysis** (lint, types, security rules) runs on every commit.
 - Choose **metrics** with **goal, question, metric**, and beware Goodhart's law.

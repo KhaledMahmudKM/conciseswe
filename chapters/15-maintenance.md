@@ -4,6 +4,8 @@ Release 1.0 is not the end of a software project; for successful software it is 
 
 ## Why software must change
 
+Surveys over several decades have consistently found that maintenance and evolution consume more effort than initial development, often much more. The exact share varies with the system and the study, but the lesson is stable: a design decision that makes change cheaper pays for itself many times over.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 290" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The lifecycle cost iceberg: initial development is the visible part above the waterline; below it, years of maintenance and evolution: corrective fixes, adaptation to new platforms, new features, dependency and security updates, operations and support, which together usually cost more than the first release." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -104,8 +106,6 @@ Release 1.0 is not the end of a software project; for successful software it is 
 <figcaption>Successful software is never finished. Design for the decades of change, not just the first release.</figcaption>
 </figure>
 
-Surveys over several decades have consistently found that maintenance and evolution consume more effort than initial development, often much more. The exact share varies with the system and the study, but the lesson is stable: a design decision that makes change cheaper pays for itself many times over.
-
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="A selection of Lehman&#x27;s laws of software evolution: continuing change, a system must keep adapting or become less useful; increasing complexity, complexity grows unless work is done to reduce it; continuing growth, functionality must grow to keep users satisfied; declining quality, quality appears to decline unless the system is actively maintained; and feedback system, evolution is a multi-loop feedback process." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -184,12 +184,14 @@ Surveys over several decades have consistently found that maintenance and evolut
 <text x="256" y="265" text-anchor="start" class="s">evolution is driven by feedback loops</text>
 </g>
 </svg>
-<figcaption>Meir Lehman studied large systems such as IBM's OS/360 from the 1970s. His laws describe systems used in the real world.</figcaption>
+<figcaption>Meir Lehman studied large systems such as IBM's operating system (OS)/360 from the 1970s. His laws describe systems used in the real world.</figcaption>
 </figure>
 
 Meir Lehman, studying IBM's OS/360 and other large systems from the 1970s onwards, formulated **laws of software evolution** for systems used in the real world. The first two are the most quoted: such systems must continually change or become less useful, and as they change their complexity increases unless work is done to reduce it. Refactoring (Chapter 10) is that work.
 
 ## Kinds of maintenance
+
+The four classic categories, used by the ISO/IEC/IEEE 14764 maintenance standard, are:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 260" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Types of maintenance from ISO/IEC/IEEE 14764 with NetWarden examples: corrective, fixing defects, such as the ProFTPD version bug; adaptive, keeping up with a changing environment, such as a new Python version or a changed banner format; perfective, improving functionality or performance, such as a CSV report; preventive, reducing future problems, such as refactoring or updating dependencies. Lientz and Swanson&#x27;s classic survey found most effort went to non-corrective work." xmlns="http://www.w3.org/2000/svg">
@@ -310,13 +312,11 @@ Meir Lehman, studying IBM's OS/360 and other large systems from the 1970s onward
 <figcaption>Most "maintenance" is not fixing bugs. It is changing working software because the world around it changed.</figcaption>
 </figure>
 
-The four classic categories, used by the ISO/IEC/IEEE 14764 maintenance standard, are:
-
 | Type | Purpose | NetWarden example |
 |---|---|---|
 | **Corrective** | Fix defects found after release | ProFTPD `1.3.5a` was compared as equal to `1.3.5`; fixed in 0.2.0 |
 | **Adaptive** | Keep working in a changed environment | Support Python 3.14; new banner formats; a new OpenSSH release |
-| **Perfective** | Improve or add functionality, performance, usability | A CSV report; faster scans; IPv6 targets |
+| **Perfective** | Improve or add functionality, performance, usability | A comma-separated values (CSV) report; faster scans; IPv6 targets |
 | **Preventive** | Reduce the risk of future problems | Refactoring; dependency updates; more tests |
 
 Lientz and Swanson's classic 1980 survey of data processing departments found that roughly half of maintenance effort was perfective and only about a fifth corrective. "Maintenance" is mostly **evolution**, not repair.
@@ -597,6 +597,8 @@ Other re-engineering activities include **reverse engineering** (recovering desi
 
 ## Changing interfaces without breaking users
 
+Users build on whatever a system exposes: command-line options, file formats, exit codes, JSON fields. Changing them breaks their scripts and pipelines. The safe path is **deprecation**: add the replacement, warn about the old way for at least one release, and remove it only in a major version, announced in the changelog. Python's `warnings.warn(..., DeprecationWarning)` is the standard mechanism inside Python code.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 220" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Deprecating a feature without breaking users: in version 1.4 add the replacement and keep the old option working; in 1.5 the old option prints a deprecation warning naming the replacement and the removal version; in 2.0, a major version, remove it, and document the change in the changelog and upgrade notes." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -701,8 +703,6 @@ Other re-engineering activities include **reverse engineering** (recovering desi
 </svg>
 <figcaption>Give users time and information. Surprise removals destroy trust faster than bugs do.</figcaption>
 </figure>
-
-Users build on whatever a system exposes: command-line options, file formats, exit codes, JSON fields. Changing them breaks their scripts and pipelines. The safe path is **deprecation**: add the replacement, warn about the old way for at least one release, and remove it only in a major version, announced in the changelog. Python's `warnings.warn(..., DeprecationWarning)` is the standard mechanism inside Python code.
 
 ## Keeping up with dependencies and platforms
 

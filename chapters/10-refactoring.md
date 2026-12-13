@@ -4,6 +4,8 @@
 
 ## How to refactor
 
+Refactoring depends on **tests**. Without them, you cannot know that behaviour is unchanged. The process is a loop of tiny steps:
+
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The refactoring loop: make sure tests pass; make one small behaviour-preserving change; run the tests; if green, commit; if red, undo; repeat. Each step is small enough that a failure points directly at its cause." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -130,8 +132,6 @@
 </svg>
 <figcaption>Refactoring is a sequence of tiny, safe transformations, never a big rewrite with the tests switched off.</figcaption>
 </figure>
-
-Refactoring depends on **tests**. Without them, you cannot know that behaviour is unchanged. The process is a loop of tiny steps:
 
 1. Make sure all tests pass.
 2. Make one small structural change: rename, extract, move.
@@ -266,6 +266,8 @@ Each smell points to refactorings that remove it. For example, **feature envy**,
 
 ### A NetWarden refactoring story
 
+NetWarden's first prototype had one function with a growing `if`/`elif` chain deciding which problems to report. Each new rule meant editing the same function and re-testing all of it. The team refactored in small steps:
+
 <figure class="diagram">
 <svg viewBox="0 0 720 290" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Replace conditional with polymorphism. Before: one function with an if and elif chain over service names and ports decides which problems to report, and grows with every new rule. After: each rule is a Check class with a run method, and the engine loops over a list of checks." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -366,8 +368,6 @@ Each smell points to refactorings that remove it. For example, **feature envy**,
 </svg>
 <figcaption>This is how NetWarden's strategy-based checks came about: a refactoring of the prototype's growing if/elif chain.</figcaption>
 </figure>
-
-NetWarden's first prototype had one function with a growing `if`/`elif` chain deciding which problems to report. Each new rule meant editing the same function and re-testing all of it. The team refactored in small steps:
 
 1. Wrote **characterisation tests** that pinned down the current output for a set of sample services.
 2. Extracted each branch into its own function, running tests after each extraction.

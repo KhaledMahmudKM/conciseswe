@@ -4,6 +4,8 @@ Requirements say what to build; **design** decides how to structure it. A design
 
 ## Abstraction
 
+**Abstraction** means working with the essential properties of something and ignoring the rest. When `Assessment` calls `scanner.scan(addresses, ports)`, it does not care about sockets, timeouts or TCP handshakes; it cares that it gets back a list of hosts with open services. Good abstractions have a clear purpose, a small interface, and a name that says what they do, not how.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Layers of abstraction behind one command. netwarden scan uses Assessment.run, which uses TcpScanner.scan, which uses asyncio.open_connection, which uses operating system sockets, which use TCP/IP on the network. Each level offers a simple interface and hides the complexity below it." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -149,8 +151,6 @@ Requirements say what to build; **design** decides how to structure it. A design
 </svg>
 <figcaption>Abstraction lets you think at one level at a time. Each interface is a promise about what the level below will do.</figcaption>
 </figure>
-
-**Abstraction** means working with the essential properties of something and ignoring the rest. When `Assessment` calls `scanner.scan(addresses, ports)`, it does not care about sockets, timeouts or TCP handshakes; it cares that it gets back a list of hosts with open services. Good abstractions have a clear purpose, a small interface, and a name that says what they do, not how.
 
 Abstractions are layered. Each layer is built from the one below and offers something simpler to the one above. When a layer **leaks**, callers must know about the details it was meant to hide; Joel Spolsky's "law of leaky abstractions" observes that all non-trivial abstractions leak to some degree. A TCP connect scan, for example, is visible in the target's logs: the abstraction "find open ports" leaks a side effect that the README must mention.
 
@@ -711,7 +711,7 @@ David Parnas's 1972 paper *On the Criteria to Be Used in Decomposing Systems int
 <figcaption>Parnas (1972): hide each design decision that is likely to change behind an interface.</figcaption>
 </figure>
 
-`Scope` hides how networks are stored and how CIDR blocks are expanded. If NetWarden later supports hostname targets or IPv6 ranges with exclusions, only `Scope` changes. Python has no enforced privacy, so the convention is a leading underscore (`_hosts`) for "internal, do not depend on this".
+`Scope` hides how networks are stored and how Classless Inter-Domain Routing (CIDR) blocks are expanded. If NetWarden later supports hostname targets or IPv6 ranges with exclusions, only `Scope` changes. Python has no enforced privacy, so the convention is a leading underscore (`_hosts`) for "internal, do not depend on this".
 
 ## SOLID
 
@@ -959,7 +959,7 @@ An early NetWarden prototype had a single `Scanner` class that scanned, parsed b
 <figcaption>New behaviour is added by writing new code, not by editing code that already works and is tested.</figcaption>
 </figure>
 
-To add an SMB signing check, a developer writes one class and adds it to `default_checks()`. The engine, its tests, and the other checks are untouched. This is requirement NW-NFR-4, achieved by design.
+To add a Server Message Block (SMB) signing check, a developer writes one class and adds it to `default_checks()`. The engine, its tests, and the other checks are untouched. This is requirement NW-NFR-4, achieved by design.
 
 ```python
 class SmbSigningCheck:
@@ -1386,14 +1386,14 @@ Passing collaborators in, rather than creating them inside, is called **dependen
 | Principle | Meaning | NetWarden example |
 |---|---|---|
 | **DRY**, Don't Repeat Yourself | Every piece of knowledge has one authoritative place | The CVSS-to-severity mapping exists only in `Severity.from_cvss` |
-| **KISS**, Keep It Simple | Prefer the simplest design that works | Version comparison is a tuple of integers, not a general version-parsing library |
+| **Keep It Simple, Stupid (KISS)**, Keep It Simple | Prefer the simplest design that works | Version comparison is a tuple of integers, not a general version-parsing library |
 | **YAGNI**, You Aren't Gonna Need It | Do not build features for imagined future needs | No plugin loader from external directories until someone needs one |
 | **Law of Demeter** | Talk to immediate collaborators, not strangers' internals | The CLI calls `result.counts()`, not `len([f for f in result.findings if ...])` |
 | **Composition over inheritance** | Build behaviour by combining objects | Checks are separate objects in a list, not subclasses of one big `BaseScanner` |
 | **Separation of concerns** | Different concerns in different places | Progress printing is an observer; the engine never prints |
 | **Principle of least astonishment** | Behave as users and readers expect | Reports go to stdout, progress to stderr, so `> report.md` works |
 
-DRY is about **knowledge**, not text: two pieces of code that look alike but would change for different reasons are not duplication, and merging them creates coupling. Similarly, KISS and YAGNI are in tension with the open/closed principle; the resolution is to make code open for the extensions you **know** are coming. NetWarden knew new checks would come; it did not know about a GUI, so it does not have extension points for one.
+DRY is about **knowledge**, not text: two pieces of code that look alike but would change for different reasons are not duplication, and merging them creates coupling. Similarly, KISS and YAGNI are in tension with the open/closed principle; the resolution is to make code open for the extensions you **know** are coming. NetWarden knew new checks would come; it did not know about a graphical user interface (GUI), so it does not have extension points for one.
 
 ## Design for security
 

@@ -4,6 +4,8 @@ Compact reminders of the notation, commands and templates used in this book.
 
 ## UML notation
 
+This page collects the UML notation used in the book, as a quick reminder. The diagram shows each element, and the table that follows gives its meaning.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 390" style="width:100%;height:auto;max-width:720px" role="img" aria-label="UML notation summary. Class box with name, attributes and operations. Relationship lines: association with open arrow, aggregation with hollow diamond, composition with filled diamond, generalization with hollow triangle, realization with dashed line and hollow triangle, dependency with dashed open arrow. Behaviour symbols: initial node, final node, action, decision, fork bar, state, actor, use case, lifeline with activation, synchronous message, and return message." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -290,7 +292,7 @@ Summary | Impact | Timeline | Root causes | What went well | What went badly | A
 | Communication paths | n (n - 1) / 2 |
 | Risk exposure | probability x impact |
 | Three-point estimate | (O + 4M + P) / 6 |
-| Basic COCOMO, organic | effort = 2.4 KLOC^1.05 person-months; time = 2.5 effort^0.38 months |
+| Basic COCOMO, organic | effort = 2.4 thousand lines of code (KLOC)^1.05 person-months; time = 2.5 effort^0.38 months |
 | Schedule and cost performance | SPI = EV / PV; CPI = EV / AC |
 | CVSS v3 rating | 0 none (INFO in NetWarden); 0.1 to 3.9 low; 4.0 to 6.9 medium; 7.0 to 8.9 high; 9.0 to 10.0 critical |
 

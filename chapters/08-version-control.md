@@ -14,6 +14,8 @@ Git is **distributed**: every clone holds the full history, so developers commit
 
 ## How Git stores work
 
+A typical cycle:
+
 <figure class="diagram">
 <svg viewBox="0 0 720 220" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Git&#x27;s areas: the working tree where you edit files, the staging area or index where you assemble the next commit, the local repository of commits, and a remote repository such as GitHub. git add moves changes to the staging area, git commit records them, git push sends commits to the remote, and git pull brings others&#x27; commits back." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -136,8 +138,6 @@ Git is **distributed**: every clone holds the full history, so developers commit
 <figcaption>Staging lets you commit some changes and not others, so each commit is one logical step.</figcaption>
 </figure>
 
-A typical cycle:
-
 ```bash
 git switch -c feature/US-7-scan-diff     # create and switch to a branch
 # ... edit store.py and tests ...
@@ -147,6 +147,8 @@ git add src/netwarden/store.py tests/test_integration.py
 git commit -m "feat(store): compare two saved scans (US-7)"
 git push -u origin feature/US-7-scan-diff
 ```
+
+Those commands leave their mark on Git's history, which is a graph of commits rather than a straight line. The diagram shows the branch created above as that graph.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 220" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Commits form a directed acyclic graph. On main: c1, c2, c3, c5. A feature branch for US-7 starts at c2 with commits c4 and c6. A merge commit m joins the branch back into main. Branch names and HEAD are just movable pointers to commits." xmlns="http://www.w3.org/2000/svg">
@@ -283,6 +285,8 @@ git push -u origin feature/US-7-scan-diff
 Each commit is a snapshot of the whole project plus metadata and a pointer to its parent(s), identified by a hash of its contents. History is a **directed acyclic graph** of commits. A **branch** is a movable pointer to a commit; `HEAD` points to the branch you are on. Because branches are so cheap, Git encourages using one for every piece of work.
 
 ### Integrating work: merge and rebase
+
+When two lines of work have diverged, Git can **merge** them, creating a commit with two parents, or **rebase** one onto the other, rewriting its commits as if they had been made later. Both give the same final code. Merging preserves what actually happened; rebasing gives a tidier, linear history. Many teams rebase their own feature branch locally to keep it current, then **squash-merge** it into `main`, so each pull request becomes one commit on `main`.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Merge versus rebase. Merging the feature branch creates a merge commit with two parents and keeps the true history. Rebasing replays the feature commits c4 and c6 on top of main as new commits c4&#x27; and c6&#x27;, giving a straight line; the old commits are abandoned, so never rebase commits others already have." xmlns="http://www.w3.org/2000/svg">
@@ -436,8 +440,6 @@ Each commit is a snapshot of the whole project plus metadata and a pointer to it
 <figcaption>Both integrate the same changes. Teams choose by whether they value an exact record or a readable line.</figcaption>
 </figure>
 
-When two lines of work have diverged, Git can **merge** them, creating a commit with two parents, or **rebase** one onto the other, rewriting its commits as if they had been made later. Both give the same final code. Merging preserves what actually happened; rebasing gives a tidier, linear history. Many teams rebase their own feature branch locally to keep it current, then **squash-merge** it into `main`, so each pull request becomes one commit on `main`.
-
 ### Conflicts
 
 If two branches change the same lines, Git cannot decide and marks a **conflict**:
@@ -455,6 +457,8 @@ You edit the file to the correct combined result (here, probably both 25 and 338
 ## Collaboration workflows
 
 ### GitHub flow
+
+NetWarden uses **GitHub flow**: `main` is always releasable and protected, all work happens on short-lived branches, and changes reach `main` only through a **pull request** (PR; GitLab calls it a merge request) that has passed CI and been approved by a reviewer. **Branch protection rules** on the hosting platform enforce this, so even a tired administrator cannot push directly to `main` at midnight.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 240" style="width:100%;height:auto;max-width:720px" role="img" aria-label="GitHub flow for NetWarden: create a short-lived branch from main; commit small steps; push and open a pull request; CI runs lint, type checks and tests while teammates review; address feedback; squash and merge to main; delete the branch. Main is always releasable." xmlns="http://www.w3.org/2000/svg">
@@ -609,9 +613,9 @@ You edit the file to the correct combined result (here, probably both 25 and 338
 <figcaption>Simple and effective for teams that deploy continuously. Branch protection rules enforce the review and CI steps.</figcaption>
 </figure>
 
-NetWarden uses **GitHub flow**: `main` is always releasable and protected, all work happens on short-lived branches, and changes reach `main` only through a **pull request** (PR; GitLab calls it a merge request) that has passed CI and been approved by a reviewer. **Branch protection rules** on the hosting platform enforce this, so even a tired administrator cannot push directly to `main` at midnight.
-
 ### Branching strategies
+
+Teams differ in how long they let a branch live before merging it back, and that single choice shapes how often code is integrated and how painful the merges become. Two patterns dominate. The diagram contrasts them, and the table after it says what each one suits.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 280" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Two branching strategies. Gitflow uses long-lived main and develop branches plus feature, release and hotfix branches, suited to scheduled versioned releases. Trunk-based development has everyone integrating into main at least daily through very short-lived branches, with unfinished features hidden behind feature flags, suited to continuous delivery." xmlns="http://www.w3.org/2000/svg">
@@ -782,7 +786,7 @@ NetWarden uses **GitHub flow**: `main` is always releasable and protected, all w
 <text x="560" y="220" text-anchor="middle" class="c">continuous delivery</text>
 </g>
 </svg>
-<figcaption>Long-lived branches delay integration and make merges painful; the DORA research links trunk-based development to better delivery performance.</figcaption>
+<figcaption>Long-lived branches delay integration and make merges painful; the DevOps Research and Assessment (DORA) research links trunk-based development to better delivery performance.</figcaption>
 </figure>
 
 | Strategy | How it works | Suits |
@@ -798,6 +802,8 @@ Long-lived branches feel safe but delay integration, and the longer two branches
 Open-source projects add one step: contributors without write access **fork** the repository (their own server-side copy), push branches there, and open pull requests back to the original project.
 
 ## Commits that help
+
+Good commits are **atomic** (one logical change that builds and passes tests) and have messages that explain **why**. The **Conventional Commits** specification adds a machine-readable prefix, which tools use to generate changelogs and choose the next version number (Chapter 13). NetWarden's `CONTRIBUTING.md` requires it, and every message links to a story or requirement ID, which provides traceability (Chapter 3) for free.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 220" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Anatomy of a Conventional Commits message: a type such as feat, fix, docs, test or refactor; an optional scope in parentheses; a short imperative summary; a blank line; a body explaining why; and footers such as Refs US-7 or BREAKING CHANGE." xmlns="http://www.w3.org/2000/svg">
@@ -873,8 +879,6 @@ Open-source projects add one step: contributors without write access **fork** th
 </svg>
 <figcaption>Consistent messages make history searchable and let tools generate changelogs and version numbers.</figcaption>
 </figure>
-
-Good commits are **atomic** (one logical change that builds and passes tests) and have messages that explain **why**. The **Conventional Commits** specification adds a machine-readable prefix, which tools use to generate changelogs and choose the next version number (Chapter 13). NetWarden's `CONTRIBUTING.md` requires it, and every message links to a story or requirement ID, which provides traceability (Chapter 3) for free.
 
 ## Code review
 

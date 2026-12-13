@@ -2,7 +2,7 @@
 
 A **model** is a simplified representation of something, built to answer particular questions. A map of a subway leaves out streets, distances and buildings because its users only need to know the order of stations and where lines connect. Software models work the same way: a class diagram leaves out algorithms to show structure; a sequence diagram leaves out structure to show who calls whom, in what order. Because software is invisible (Chapter 1), models are how engineers see it, discuss it, and check it before and after building it.
 
-This chapter introduces the **Unified Modeling Language** (UML) and the lighter **C4 model**, and uses both to describe NetWarden.
+This chapter introduces the **Unified Modeling Language** (UML) and the lighter **Context, Containers, Components and Code (C4) model**, and uses both to describe NetWarden.
 
 ## Why model?
 
@@ -383,6 +383,8 @@ The class diagram is the most widely used UML diagram. Each class is a box with 
 
 ### Relationships
 
+Boxes alone do not make a model; the lines between them carry just as much meaning. UML gives each kind of relationship its own notation, and mixing them up changes what the design says. The diagram shows the relationships this book uses, and the table after it pairs each with its Python equivalent.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 330" style="width:100%;height:auto;max-width:720px" role="img" aria-label="UML relationships between classes: association, a structural link, optionally with navigation arrow and multiplicities; aggregation, a whole-part link where parts can exist alone; composition, a whole-part link where parts live and die with the whole; generalization, inheritance; realization, a class implementing an interface; dependency, one class uses another temporarily." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -503,6 +505,8 @@ The class diagram is the most widely used UML diagram. Each class is a box with 
 **Multiplicity** says how many objects take part: `1`, `0..1`, `*` (same as `0..*`), `1..*`. Labels at line ends name the role, often matching an attribute name.
 
 ### NetWarden's domain model
+
+A **domain model** captures the concepts of the problem, usually before code exists. This one matches `models.py`: a `ScanResult` owns its `Host` objects and its `Finding` objects (composition: deleting the result deletes them), each `Host` owns its `Service` objects, and each `Finding` has a `Severity`. In the code, `Severity` is an `IntEnum`, so severities compare naturally: `Severity.HIGH > Severity.LOW`.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 430" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Class diagram of NetWarden&#x27;s domain model. A ScanResult is composed of zero or more Hosts and zero or more Findings. Each Host is composed of zero or more Services. Each Finding has one Severity, an enumeration with values INFO, LOW, MEDIUM, HIGH and CRITICAL and an operation from_cvss." xmlns="http://www.w3.org/2000/svg">
@@ -667,9 +671,9 @@ The class diagram is the most widely used UML diagram. Each class is a box with 
 <figcaption>A domain model shows the concepts and how they relate. It is drawn straight from models.py.</figcaption>
 </figure>
 
-A **domain model** captures the concepts of the problem, usually before code exists. This one matches `models.py`: a `ScanResult` owns its `Host` objects and its `Finding` objects (composition: deleting the result deletes them), each `Host` owns its `Service` objects, and each `Finding` has a `Severity`. In the code, `Severity` is an `IntEnum`, so severities compare naturally: `Severity.HIGH > Severity.LOW`.
-
 ### Interfaces and implementations
+
+This diagram shows a design decision. `Assessment` depends only on the `Check` **interface**, written in Python as a `Protocol`. Each concrete check **realises** it. The engine never needs to know which checks exist, so adding one changes nothing above the dashed lines. Chapter 5 names the principle (open/closed) and Chapter 6 the pattern (strategy).
 
 <figure class="diagram">
 <svg viewBox="0 0 720 370" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Class diagram of NetWarden&#x27;s checks. Assessment holds a list of Check objects. Check is an interface with an id attribute and a run operation. Five classes realise it: CleartextProtocolCheck, ExposedDatabaseCheck, KnownVulnerabilityCheck, HttpHeadersCheck and VersionDisclosureCheck. KnownVulnerabilityCheck uses a KnowledgeBase." xmlns="http://www.w3.org/2000/svg">
@@ -817,8 +821,6 @@ A **domain model** captures the concepts of the problem, usually before code exi
 <figcaption>Adding a check means adding one class that realises Check. Nothing above the dashed lines changes.</figcaption>
 </figure>
 
-This diagram shows a design decision. `Assessment` depends only on the `Check` **interface**, written in Python as a `Protocol`. Each concrete check **realises** it. The engine never needs to know which checks exist, so adding one changes nothing above the dashed lines. Chapter 5 names the principle (open/closed) and Chapter 6 the pattern (strategy).
-
 ```python
 class Check(Protocol):
     """The interface every check implements."""
@@ -827,6 +829,8 @@ class Check(Protocol):
 ```
 
 ### Object diagrams
+
+An **object diagram** is a snapshot: specific objects and their values at one moment. It is useful for explaining a class diagram with a concrete example, and for designing test fixtures.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="An object diagram: a snapshot of objects after the demo scan. result1 of class ScanResult links to host1 with address 127.0.0.1, which links to ssh of class Service with port 2222, product OpenSSH and version 8.9p1. result1 also links to f3 of class Finding with cve CVE-2024-6387 and severity HIGH." xmlns="http://www.w3.org/2000/svg">
@@ -917,8 +921,6 @@ class Check(Protocol):
 </svg>
 <figcaption>Object names are underlined and have values instead of types. Snapshots like this help explain and test class diagrams.</figcaption>
 </figure>
-
-An **object diagram** is a snapshot: specific objects and their values at one moment. It is useful for explaining a class diagram with a concrete example, and for designing test fixtures.
 
 ## Interaction: sequence diagrams
 
@@ -1097,6 +1099,8 @@ This diagram documents requirement NW-SR-1 precisely: the scope check happens **
 
 ## Activity diagrams
 
+**Activity diagrams** are flowcharts with extras: decisions with **guards**, and **fork** and **join** bars for concurrency. They suit workflows and algorithms, including business processes that involve people. The fork here reflects NetWarden's design: all probes run concurrently with `asyncio`, limited to 100 at a time (NW-NFR-3), and the join waits for every probe to finish before fingerprinting begins.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 420" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Activity diagram for one assessment. Start, read scope and targets, then a decision: if any target is out of scope, report the error and stop. Otherwise a fork starts probing all hosts and ports concurrently; a join waits for all probes. Then fingerprint banners, run checks, and write the report. A decision asks whether to save; if yes, save to history. Then stop." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -1262,8 +1266,6 @@ This diagram documents requirement NW-SR-1 precisely: the scope check happens **
 <figcaption>Rounded boxes are actions, diamonds are decisions with guards, and bars fork and join concurrent flows.</figcaption>
 </figure>
 
-**Activity diagrams** are flowcharts with extras: decisions with **guards**, and **fork** and **join** bars for concurrency. They suit workflows and algorithms, including business processes that involve people. The fork here reflects NetWarden's design: all probes run concurrently with `asyncio`, limited to 100 at a time (NW-NFR-3), and the join waits for every probe to finish before fingerprinting begins.
-
 ## State machine diagrams
 
 When an object's response to an event depends on its history, model it as a **state machine**.
@@ -1421,6 +1423,8 @@ States are rounded rectangles; **transitions** are arrows labelled with the trig
 This diagram shows how findings should behave across repeated scans. Version 1.0 implements part of it, the comparison between two scans (`netwarden diff`) that classifies findings as new, resolved or unchanged. The full lifecycle with accepted risks and false positives is the design for version 1.1. Drawing it first exposed a question the team had not considered: when an accepted risk's review date passes, who is notified? Models are often most valuable for the questions they raise.
 
 ## Component and deployment diagrams
+
+A **component diagram** shows replaceable parts and the interfaces between them. A ball (lollipop) is an interface a component **provides**; a socket is one it **requires**. Any component that provides the same interface can be plugged in. For NetWarden, a future "live feed" component could replace the bundled knowledge base, as decided in architecture decision record (ADR)-0002.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 320" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Component diagram. The engine component provides the Assessment interface, which cli requires, and requires the Check, Scanner and KnowledgeBase interfaces, provided by the checks, scanner and knowledge components. The reporting component provides Reporter and the store component provides ScanRepository; cli requires both." xmlns="http://www.w3.org/2000/svg">
@@ -1607,8 +1611,6 @@ This diagram shows how findings should behave across repeated scans. Version 1.0
 </svg>
 <figcaption>Balls (lollipops) are provided interfaces, sockets are required ones. A component can be replaced by any other that keeps its interfaces.</figcaption>
 </figure>
-
-A **component diagram** shows replaceable parts and the interfaces between them. A ball (lollipop) is an interface a component **provides**; a socket is one it **requires**. Any component that provides the same interface can be plugged in. For NetWarden, a future "live feed" component could replace the bundled knowledge base, as decided in ADR-0002.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Deployment diagram. An administrator workstation node runs a Python 3.13 execution environment containing the netwarden package artifact, the scope file and the netwarden.db history. It connects over TCP to target hosts in the lab network node: a web server, a file server and a database server. A CI runner node builds the container image artifact." xmlns="http://www.w3.org/2000/svg">

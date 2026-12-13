@@ -4,6 +4,8 @@ Most software projects that fail do not fail for technical reasons. They fail be
 
 ## Constraints and trade-offs
 
+Every project balances **scope**, **time** and **cost**, with **quality** in the middle. A plan-driven project fixes the scope and estimates the time and cost; when estimates prove optimistic, deadlines slip or budgets grow. Agile projects invert the triangle: the team and the sprint cadence are fixed, and scope flexes, with the product owner deciding what the most valuable next increment is. In both, letting quality give silently is the worst option, because it creates technical debt (Chapter 10) that slows every later step.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 270" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The project management triangle. Plan-driven projects fix scope and estimate time and cost from it. Agile projects invert the triangle: time, the sprints, and cost, the team, are fixed, and scope varies, with the most valuable features delivered first. Quality sits in the middle and should not be the variable that gives." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -95,11 +97,11 @@ Most software projects that fail do not fail for technical reasons. They fail be
 <figcaption>Something must flex. Agile chooses scope, and protects quality with the definition of done.</figcaption>
 </figure>
 
-Every project balances **scope**, **time** and **cost**, with **quality** in the middle. A plan-driven project fixes the scope and estimates the time and cost; when estimates prove optimistic, deadlines slip or budgets grow. Agile projects invert the triangle: the team and the sprint cadence are fixed, and scope flexes, with the product owner deciding what the most valuable next increment is. In both, letting quality give silently is the worst option, because it creates technical debt (Chapter 10) that slows every later step.
-
 ## Planning
 
 ### Work breakdown
+
+A **work breakdown structure** (WBS) decomposes the project's deliverables hierarchically until each piece is small enough to estimate, assign and track. The **100% rule** says the children of each node must cover all of its work and nothing more. In an agile project, the product backlog plays the same role: epics break into stories, stories into tasks.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 290" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Work breakdown structure for NetWarden release 1.0. The release splits into requirements, design, implementation, quality, delivery and management. Implementation splits into scope and discovery, fingerprinting, checks and knowledge base, reports, history and command line. Each leaf is small enough to estimate and assign." xmlns="http://www.w3.org/2000/svg">
@@ -316,10 +318,8 @@ Every project balances **scope**, **time** and **cost**, with **quality** in the
 <path d="M604 118 L604 204 L610 204" class="u"/>
 </g>
 </svg>
-<figcaption>A WBS decomposes deliverables, not activities over time. The 100% rule: the children add up to exactly the parent.</figcaption>
+<figcaption>A work breakdown structure (WBS) decomposes deliverables, not activities over time. The 100% rule: the children add up to exactly the parent.</figcaption>
 </figure>
-
-A **work breakdown structure** (WBS) decomposes the project's deliverables hierarchically until each piece is small enough to estimate, assign and track. The **100% rule** says the children of each node must cover all of its work and nothing more. In an agile project, the product backlog plays the same role: epics break into stories, stories into tasks.
 
 ### Release and sprint planning
 
@@ -563,6 +563,8 @@ The value of planning poker is the conversation when estimates differ. In the ex
 
 ### A parametric cross-check
 
+Barry Boehm's **COCOMO** (Constructive Cost Model, 1981; COCOMO II, 2000) estimates effort from size. Applied to NetWarden's code size, the basic model gives roughly two person-months over about three months. The team's actual plan was larger, because it also produced requirements, models, documentation and a pipeline, which a model calibrated on code size does not see. The disagreement is the useful result: it prompts the question "what is in our plan that the model does not count, and vice versa?"
+
 <figure class="diagram">
 <svg viewBox="0 0 720 230" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Basic COCOMO for NetWarden, organic mode. Effort in person-months equals 2.4 times size in thousands of lines to the power 1.05; with 0.9 thousand lines, effort is about 2.2 person-months. Schedule in months equals 2.5 times effort to the power 0.38, about 3.4 months. The model was calibrated on 1970s projects, so treat the result as a rough cross-check only." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -663,8 +665,6 @@ The value of planning poker is the conversation when estimates differ. In the ex
 </svg>
 <figcaption>Parametric models turn size into effort. They need calibration with your own historical data to be trustworthy.</figcaption>
 </figure>
-
-Barry Boehm's **COCOMO** (Constructive Cost Model, 1981; COCOMO II, 2000) estimates effort from size. Applied to NetWarden's code size, the basic model gives roughly two person-months over about three months. The team's actual plan was larger, because it also produced requirements, models, documentation and a pipeline, which a model calibrated on code size does not see. The disagreement is the useful result: it prompts the question "what is in our plan that the model does not count, and vice versa?"
 
 ## Scheduling
 
@@ -796,6 +796,8 @@ The **critical path method** (CPM) computes the earliest start of each task from
 
 ### Agile tracking
 
+**Velocity**, the number of points completed per sprint, measures a team's capacity. After three sprints NetWarden's average velocity was about 12 points, so the 21 points remaining in the backlog (US-10 and US-11) forecast about two more sprints. A **burn-up** chart shows completed work against total scope; when scope grows, the scope line rises, which a burn-down chart hides.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Release burn-up chart for NetWarden 1.0. The scope line stays at 37 story points. Completed work rises to 13 points after sprint 1, 27 after sprint 2 and 37 after sprint 3. Velocity per sprint was 13, 14 and 10 points." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -918,8 +920,6 @@ The **critical path method** (CPM) computes the earliest start of each task from
 <figcaption>Burn-up charts show both progress and scope changes. Velocity is for planning, never for comparing teams.</figcaption>
 </figure>
 
-**Velocity**, the number of points completed per sprint, measures a team's capacity. After three sprints NetWarden's average velocity was about 12 points, so the 21 points remaining in the backlog (US-10 and US-11) forecast about two more sprints. A **burn-up** chart shows completed work against total scope; when scope grows, the scope line rises, which a burn-down chart hides.
-
 <figure class="diagram">
 <svg viewBox="0 0 720 280" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Sprint 2 burn-down chart. The ideal line falls from 14 points to zero over ten working days. The actual line stays flat for the first three days while US-4 is in progress, drops when stories are finished, and reaches zero on day 10." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -1019,7 +1019,7 @@ Velocity is a planning tool for one team. Comparing velocities between teams is 
 
 ### Plan-driven tracking
 
-**Earned value management** (EVM) compares three numbers at each reporting date: the **planned value** (budgeted cost of work scheduled), the **earned value** (budgeted cost of work actually completed) and the **actual cost**. The **schedule performance index** SPI = EV / PV and **cost performance index** CPI = EV / AC show whether the project is behind schedule or over budget. If, after three weeks, NetWarden had completed work budgeted at 9 person-days of the 12 planned, at an actual cost of 10 person-days, then SPI = 0.75 (behind schedule) and CPI = 0.9 (over budget).
+**Earned value management** (EVM) compares three numbers at each reporting date: the **planned value** (budgeted cost of work scheduled), the **earned value** (budgeted cost of work actually completed) and the **actual cost**. The **schedule performance index** SPI = EV / planned value (PV) and **cost performance index** CPI = EV / AC show whether the project is behind schedule or over budget. If, after three weeks, NetWarden had completed work budgeted at 9 person-days of the 12 planned, at an actual cost of 10 person-days, then SPI = 0.75 (behind schedule) and CPI = 0.9 (over budget).
 
 ## Risk management
 

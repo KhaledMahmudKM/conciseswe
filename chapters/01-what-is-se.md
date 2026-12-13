@@ -1,12 +1,12 @@
 # Chapter 1: What Is Software Engineering?
 
-The term **software engineering** was chosen deliberately provocatively for a 1968 NATO conference in Garmisch, Germany, at a time when large software projects were routinely late, over budget, unreliable, and sometimes abandoned. Participants spoke of a "software crisis". The proposal was that building software should borrow the discipline of established engineering fields: systematic methods, measurement, and professional responsibility. More than half a century later, software runs banks, hospitals, aircraft and power grids, and the crisis has not so much ended as moved: systems are larger, change faster, and are attacked constantly.
+The term **software engineering** was chosen deliberately provocatively for a 1968 North Atlantic Treaty Organization (NATO) conference in Garmisch, Germany, at a time when large software projects were routinely late, over budget, unreliable, and sometimes abandoned. Participants spoke of a "software crisis". The proposal was that building software should borrow the discipline of established engineering fields: systematic methods, measurement, and professional responsibility. More than half a century later, software runs banks, hospitals, aircraft and power grids, and the crisis has not so much ended as moved: systems are larger, change faster, and are attacked constantly.
 
 This chapter defines the field, explains why it differs from programming, and introduces the project that runs through the whole book.
 
 ## A definition
 
-The IEEE defines software engineering as *the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software*. Three words carry the weight:
+The Institute of Electrical and Electronics Engineers (IEEE) defines software engineering as *the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software*. Three words carry the weight:
 
 - **Systematic**: there is a method, not just talent and heroics.
 - **Disciplined**: the method is followed even when deadlines press.
@@ -15,6 +15,8 @@ The IEEE defines software engineering as *the application of a systematic, disci
 Notice also that the definition covers **operation and maintenance**, not just development. Most of the cost of successful software is spent after its first release.
 
 ## Programming versus software engineering
+
+A useful way to see the difference, popularised by engineers at Google, is that software engineering is **programming integrated over time**. A script you write for an assignment has one author, one user, and a life of a few weeks. A product has many authors, many users with conflicting needs, and a life of years, during which the people who wrote it leave and new people must change it safely. Almost every practice in this book exists to cope with **time, people, and change**:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 290" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Programming compared with software engineering. Programming: one person, a few weeks, the author is the user, and the code is thrown away. Software engineering: teams, years, many users and stakeholders, and code that must be changed safely by people who did not write it." xmlns="http://www.w3.org/2000/svg">
@@ -123,8 +125,6 @@ Notice also that the definition covers **operation and maintenance**, not just d
 <figcaption>Software engineering is programming integrated over time, people and change.</figcaption>
 </figure>
 
-A useful way to see the difference, popularised by engineers at Google, is that software engineering is **programming integrated over time**. A script you write for an assignment has one author, one user, and a life of a few weeks. A product has many authors, many users with conflicting needs, and a life of years, during which the people who wrote it leave and new people must change it safely. Almost every practice in this book exists to cope with **time, people, and change**:
-
 - Requirements and models help many people agree on what to build.
 - Design principles and patterns keep code changeable.
 - Version control, reviews and tests let a team change code without breaking it.
@@ -133,7 +133,7 @@ A useful way to see the difference, popularised by engineers at Google, is that 
 
 ## Why it is hard
 
-Fred Brooks, who managed the IBM System/360 operating system project, argued in his essay *No Silver Bullet* (1986) that software has **essential** difficulties that no tool will remove:
+Fred Brooks, who managed the International Business Machines (IBM) System/360 operating system project, argued in his essay *No Silver Bullet* (1986) that software has **essential** difficulties that no tool will remove:
 
 | Difficulty | Meaning | NetWarden example |
 |---|---|---|
@@ -145,6 +145,8 @@ Fred Brooks, who managed the IBM System/360 operating system project, argued in 
 Brooks also gave us **Brooks's law**: adding people to a late software project makes it later, because new people need training and every extra person adds communication paths. Chapter 16 returns to this.
 
 ## The cost of finding problems late
+
+A recurring observation since the 1970s is that a mistake costs more to fix the later it is discovered. A misunderstood requirement caught in a review costs a conversation; the same misunderstanding discovered after release may cost a redesign, a data migration, and a security incident. The exact multipliers quoted in textbooks vary widely and some are poorly supported, but the direction is not in dispute. It is the main argument for early reviews, prototypes, tests written alongside the code, and short feedback loops.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The relative cost of fixing a defect rises the later it is found: cheapest during requirements, more during design and coding, much more during testing, and most after release. The bars are illustrative of the trend reported in many studies, not exact figures." xmlns="http://www.w3.org/2000/svg">
@@ -275,9 +277,9 @@ Brooks also gave us **Brooks's law**: adding people to a late software project m
 <figcaption>Illustrative only: the exact ratios vary widely between studies, but the direction does not.</figcaption>
 </figure>
 
-A recurring observation since the 1970s is that a mistake costs more to fix the later it is discovered. A misunderstood requirement caught in a review costs a conversation; the same misunderstanding discovered after release may cost a redesign, a data migration, and a security incident. The exact multipliers quoted in textbooks vary widely and some are poorly supported, but the direction is not in dispute. It is the main argument for early reviews, prototypes, tests written alongside the code, and short feedback loops.
-
 ## Activities of the lifecycle
+
+Whatever process a team follows, the same kinds of work have to happen:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 330" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The software lifecycle as a cycle of activities: requirements, design, construction, testing, deployment, and operation and maintenance, which feeds new requirements back into the cycle. Project management, quality assurance and configuration management run alongside all of them." xmlns="http://www.w3.org/2000/svg">
@@ -447,8 +449,6 @@ A recurring observation since the 1970s is that a mistake costs more to fix the 
 <figcaption>Every process model in Chapter 2 arranges these same activities differently.</figcaption>
 </figure>
 
-Whatever process a team follows, the same kinds of work have to happen:
-
 | Activity | Question it answers | Chapters |
 |---|---|---|
 | Requirements | What should the system do, and how well? | 3 |
@@ -462,7 +462,7 @@ Whatever process a team follows, the same kinds of work have to happen:
 
 ## Software quality
 
-What makes software "good"? The international standard **ISO/IEC 25010:2023** splits product quality into nine characteristics.
+What makes software "good"? The international standard **International Organization for Standardization (ISO)/International Electrotechnical Commission (IEC) 25010:2023** splits product quality into nine characteristics.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 260" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The nine product quality characteristics of ISO/IEC 25010:2023: functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety, each with a NetWarden example." xmlns="http://www.w3.org/2000/svg">
@@ -826,10 +826,10 @@ To make the ideas concrete, this book follows one project from idea to release. 
 An administrator gives NetWarden a list of networks they are **authorised** to assess and a set of targets. NetWarden:
 
 1. refuses any target outside the authorised scope;
-2. discovers open TCP ports on the targets;
+2. discovers open Transmission Control Protocol (TCP) ports on the targets;
 3. reads each service's banner to identify the product and version, for example `OpenSSH 8.9p1`;
 4. runs checks: known vulnerabilities (CVE identifiers and CVSS scores), cleartext protocols such as Telnet, exposed databases, missing web security headers;
-5. writes a report in Markdown, JSON or HTML, with a remediation step for every finding;
+5. writes a report in Markdown, JavaScript Object Notation (JSON) or HyperText Markup Language (HTML), with a remediation step for every finding;
 6. stores the results, so the next scan can show what was fixed and what is new.
 
 The code, tests, documents and pipeline are real and run. The project story around them, the stakeholders, interviews, sprints and the prototype that came before, is a realistic teaching scenario, written so that every chapter has something concrete to discuss.
@@ -1043,7 +1043,7 @@ followed by a Markdown report with a summary table and remediation advice for ea
 
 ## Software engineering as a profession
 
-Software engineers make decisions that affect people who never see the code: patients, drivers, voters, and the owners of every network a scanner touches. The ACM and IEEE Computer Society publish a joint **Software Engineering Code of Ethics**, and many jurisdictions regulate the title "engineer". In Canada, for example, "software engineer" is a regulated title in some provinces, reserved for licensed professional engineers. Chapter 17 discusses professional responsibility in detail; for now, notice that NetWarden's first feature is a restriction on what it may do.
+Software engineers make decisions that affect people who never see the code: patients, drivers, voters, and the owners of every network a scanner touches. The Association for Computing Machinery (ACM) and IEEE Computer Society publish a joint **Software Engineering Code of Ethics**, and many jurisdictions regulate the title "engineer". In Canada, for example, "software engineer" is a regulated title in some provinces, reserved for licensed professional engineers. Chapter 17 discusses professional responsibility in detail; for now, notice that NetWarden's first feature is a restriction on what it may do.
 
 ## Summary
 

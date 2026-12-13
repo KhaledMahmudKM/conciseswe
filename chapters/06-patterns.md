@@ -772,7 +772,7 @@ This is a **simple factory**, a function that chooses a class. The GoF **factory
 <figcaption>An adapter converts one interface into the one the client expects, so neither side has to change.</figcaption>
 </figure>
 
-NetWarden's backlog has US-10, "load an up-to-date vulnerability feed". The OSV.dev service exposes vulnerabilities through an HTTP API with its own JSON format. An **adapter** implements NetWarden's `lookup(product, version)` by calling the API and converting the results into `Vulnerability` objects. The checks never learn that the data came from the internet. ADR-0002 anticipated this: the bundled knowledge base was hidden behind an interface precisely so that an adapter could replace it later.
+NetWarden's backlog has US-10, "load an up-to-date vulnerability feed". The Open Source Vulnerabilities (OSV).dev service exposes vulnerabilities through a Hypertext Transfer Protocol (HTTP) application programming interface (API) with its own JSON format. An **adapter** implements NetWarden's `lookup(product, version)` by calling the API and converting the results into `Vulnerability` objects. The checks never learn that the data came from the internet. ADR-0002 anticipated this: the bundled knowledge base was hidden behind an interface precisely so that an adapter could replace it later.
 
 ## Decorator
 
@@ -902,6 +902,8 @@ class TimedCheck:
 Wrapping every check is one line: `checks = [TimedCheck(c, timings) for c in default_checks(kb)]`. Python's `@decorator` syntax for functions is the same idea applied to functions: `functools.lru_cache` decorates a function with caching.
 
 ## Facade
+
+A **facade** provides one simple interface to a complicated subsystem. `Assessment.run()` is NetWarden's facade: the command-line code, a CI script, or a future web service can run a complete assessment with one call. The facade does not hide the subsystem; tests still use `Scope` or `Fingerprinter` directly.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 260" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Assessment as a facade. Clients call one method, run, instead of coordinating Scope, TcpScanner, Fingerprinter, the checks and the EventBus themselves. The subsystem classes remain available for tests and advanced uses." xmlns="http://www.w3.org/2000/svg">
@@ -1052,8 +1054,6 @@ Wrapping every check is one line: `checks = [TimedCheck(c, timings) for c in def
 <figcaption>A facade gives a simple entry point to a complex subsystem.</figcaption>
 </figure>
 
-A **facade** provides one simple interface to a complicated subsystem. `Assessment.run()` is NetWarden's facade: the command-line code, a CI script, or a future web service can run a complete assessment with one call. The facade does not hide the subsystem; tests still use `Scope` or `Fingerprinter` directly.
-
 ## Repository
 
 The **repository** pattern comes from Martin Fowler's *Patterns of Enterprise Application Architecture* (2002) and Eric Evans's *Domain-Driven Design* (2003), rather than from the GoF.
@@ -1169,9 +1169,11 @@ The **repository** pattern comes from Martin Fowler's *Patterns of Enterprise Ap
 <figcaption>A repository looks like an in-memory collection of domain objects and hides how they are stored.</figcaption>
 </figure>
 
-A repository makes stored objects look like a collection: `save`, `get`, `history`. All SQL lives in `store.py`, so the rest of NetWarden deals only with `ScanResult` and `Finding` objects. ADR-0003 records the consequence: if NetWarden becomes a shared service, a PostgreSQL repository can replace the SQLite one without changing its callers.
+A repository makes stored objects look like a collection: `save`, `get`, `history`. All Structured Query Language (SQL) lives in `store.py`, so the rest of NetWarden deals only with `ScanResult` and `Finding` objects. ADR-0003 records the consequence: if NetWarden becomes a shared service, a PostgreSQL repository can replace the SQLite one without changing its callers.
 
 ## Dependency injection
+
+**Dependency injection** is less a pattern than a habit: objects receive their collaborators instead of creating them. The place where concrete objects are created and wired together is the **composition root**; in NetWarden it is `cmd_scan` in `cli.py`:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 270" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Dependency injection. In production, the composition root in cli.py creates the real Scope, TcpScanner, Fingerprinter, checks and EventBus and passes them to Assessment. In tests, the same Assessment receives a FakeScanner and a spy instead. Assessment&#x27;s code is identical in both cases." xmlns="http://www.w3.org/2000/svg">
@@ -1296,8 +1298,6 @@ A repository makes stored objects look like a collection: `save`, `get`, `histor
 <figcaption>Dependencies are passed in, not created inside. That single habit is what makes the engine testable.</figcaption>
 </figure>
 
-**Dependency injection** is less a pattern than a habit: objects receive their collaborators instead of creating them. The place where concrete objects are created and wired together is the **composition root**; in NetWarden it is `cmd_scan` in `cli.py`:
-
 ```python
 scope = Scope.from_file(args.scope)
 bus = EventBus()
@@ -1306,7 +1306,7 @@ kb = KnowledgeBase.load()
 assessment = Assessment(scope, TcpScanner(timeout=args.timeout), Fingerprinter(), default_checks(kb), bus)
 ```
 
-Large frameworks provide DI containers that build such graphs automatically. For a program of NetWarden's size, plain constructor arguments are clearer.
+Large frameworks provide dependency injection (DI) containers that build such graphs automatically. For a program of NetWarden's size, plain constructor arguments are clearer.
 
 ## Other patterns you will meet
 
@@ -1315,11 +1315,13 @@ Large frameworks provide DI containers that build such graphs automatically. For
 | **Iterator** | Traverse a collection without exposing its structure | Every Python `for` loop; generators |
 | **Template method** | A base class fixes the steps; subclasses fill some in | `unittest.TestCase` calls your `setUp`, test, `tearDown` |
 | **Command** | Wrap a request as an object | `argparse` subcommands; undo stacks in editors |
-| **Composite** | Treat a group of objects like one | File systems; UI widget trees |
+| **Composite** | Treat a group of objects like one | File systems; user interface (UI) widget trees |
 | **Proxy** | A stand-in that controls access to another object | Lazy loading; `unittest.mock` objects |
 | **Singleton** | Exactly one instance, globally accessible | Python modules are effectively singletons; prefer injection |
 
 ## Anti-patterns and pattern misuse
+
+Patterns are not goals. Applying them where the problem does not exist adds indirection without benefit; some call this "patternitis". Before introducing a pattern, name the force that makes it necessary: "we expect many checks" justified strategy in NetWarden; nothing justifies an abstract factory for its three reporters. Peter Norvig observed in 1996 that many GoF patterns are invisible or much simpler in dynamic languages, because functions and classes are first-class objects. Use the vocabulary freely, and the machinery sparingly.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 240" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Common anti-patterns: the god object that knows and does everything; spaghetti code with tangled control flow; copy and paste programming; the golden hammer, using one familiar tool for every problem; magic numbers and strings; and premature optimisation." xmlns="http://www.w3.org/2000/svg">
@@ -1404,8 +1406,6 @@ Large frameworks provide DI containers that build such graphs automatically. For
 </svg>
 <figcaption>Anti-patterns are common solutions that look reasonable and cause more problems than they solve.</figcaption>
 </figure>
-
-Patterns are not goals. Applying them where the problem does not exist adds indirection without benefit; some call this "patternitis". Before introducing a pattern, name the force that makes it necessary: "we expect many checks" justified strategy in NetWarden; nothing justifies an abstract factory for its three reporters. Peter Norvig observed in 1996 that many GoF patterns are invisible or much simpler in dynamic languages, because functions and classes are first-class objects. Use the vocabulary freely, and the machinery sparingly.
 
 ## Hands on
 

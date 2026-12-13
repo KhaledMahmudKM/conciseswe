@@ -4,6 +4,8 @@ Software only creates value when it runs where people need it. For decades, deve
 
 ## The DevOps loop
 
+DevOps is often summarised by **Culture, Automation, Lean, Measurement and Sharing (CALMS)**: **C**ulture (shared responsibility, no blame), **A**utomation (pipelines, infrastructure as code), **L**ean (small batches, flow, limiting work in progress), **M**easurement (data about delivery and operations), and **S**haring (knowledge and tools across teams). The practices in Chapters 8 to 13, version control, automated tests, continuous integration, are its foundation.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 270" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The DevOps loop as an infinity shape: plan, code, build and test on the development side; release, deploy, operate and monitor on the operations side; monitoring feeds back into planning. One team owns the whole loop, with automation at every step." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -114,9 +116,9 @@ Software only creates value when it runs where people need it. For decades, deve
 <figcaption>DevOps removes the wall between the people who build software and the people who run it.</figcaption>
 </figure>
 
-DevOps is often summarised by **CALMS**: **C**ulture (shared responsibility, no blame), **A**utomation (pipelines, infrastructure as code), **L**ean (small batches, flow, limiting work in progress), **M**easurement (data about delivery and operations), and **S**haring (knowledge and tools across teams). The practices in Chapters 8 to 13, version control, automated tests, continuous integration, are its foundation.
-
 ## Packaging with containers
+
+A **container** packages an application with its libraries and runtime into an **image** that runs the same way on a laptop, a CI runner and a production server. Docker popularised containers in 2013; images now follow the Open Container Initiative (OCI) standard. NetWarden's `Dockerfile` uses a **multi-stage build**:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 270" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Virtual machines versus containers. Each virtual machine runs a full guest operating system on a hypervisor. Containers share the host&#x27;s kernel and package only the application and its libraries, so they start in seconds and are much smaller. NetWarden&#x27;s image is a slim Python base plus one wheel." xmlns="http://www.w3.org/2000/svg">
@@ -265,8 +267,6 @@ DevOps is often summarised by **CALMS**: **C**ulture (shared responsibility, no 
 </svg>
 <figcaption>"It works on my machine" stops being an excuse when the machine is shipped too.</figcaption>
 </figure>
-
-A **container** packages an application with its libraries and runtime into an **image** that runs the same way on a laptop, a CI runner and a production server. Docker popularised containers in 2013; images now follow the Open Container Initiative (OCI) standard. NetWarden's `Dockerfile` uses a **multi-stage build**:
 
 ```dockerfile
 # Two stages: build a wheel, then install it into a small image that runs as a normal user.
@@ -430,6 +430,8 @@ Software runs in several **environments**: development, test, staging (a product
 Tools such as **Terraform** (and its open-source fork OpenTofu) describe infrastructure declaratively; **Ansible** configures machines; Kubernetes manifests describe workloads. Because the description is code, it is reviewed, versioned and repeatable, and a lost server can be rebuilt in minutes.
 
 ## Deployment and release strategies
+
+Once a build is ready, how it reaches users is a decision in its own right, and the safer options begin by separating installing code from exposing it to users. Three release strategies are common. The diagram sketches each, and the table weighs their benefits and costs.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Three release strategies. Rolling: replace instances one at a time. Blue-green: run the new version, green, alongside the old, blue, and switch the router at once, switching back if needed. Canary: send a small share of traffic, such as 5 percent, to the new version, watch the metrics, then increase." xmlns="http://www.w3.org/2000/svg">
@@ -777,6 +779,8 @@ The job runs on a **self-hosted runner** inside the lab network, because GitHub'
 
 ## Observability
 
+Once software runs, the team needs to know whether it is working and, when it is not, why.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 260" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Observability: applications emit logs, metrics and traces; these are collected into dashboards and alert rules; alerts page the on-call engineer, who uses the same data to diagnose the problem. Service level objectives define what good enough means, such as 99.9 percent of scheduled scans completing." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -928,8 +932,6 @@ The job runs on a **self-hosted runner** inside the lab network, because GitHub'
 <figcaption>Monitoring tells you that something is wrong; observability helps you find out why.</figcaption>
 </figure>
 
-Once software runs, the team needs to know whether it is working and, when it is not, why.
-
 | Signal | What it is | NetWarden example |
 |---|---|---|
 | **Logs** | Timestamped records of events, ideally structured (JSON) | "scan 42 started: 254 hosts, 17 ports" |
@@ -939,6 +941,8 @@ Once software runs, the team needs to know whether it is working and, when it is
 **Monitoring** watches for known failure conditions; **observability** is the ability to ask new questions of the data when something unexpected happens. **OpenTelemetry** is the vendor-neutral standard for emitting all three signals. **Service level objectives** (SLOs), from Google's site reliability engineering (SRE) practice, define "good enough" numerically, for example "99.9% of scheduled scans complete within 15 minutes", and alerts fire when the objective is at risk, not on every blip.
 
 ## Measuring delivery: DORA
+
+The DevOps Research and Assessment (DORA) programme surveyed tens of thousands of professionals over many years. Its four key metrics, popularised by Forsgren, Humble and Kim in *Accelerate* (2018), measure delivery **throughput** and **stability**. DORA's later reports renamed time to restore as **failed deployment recovery time**, regrouped the metrics, and in 2024 added a fifth, **deployment rework rate** (the share of deployments that are unplanned fixes for production problems), but the core finding stands: the best-performing teams deploy more often **and** fail less, because small, frequent, automated changes are both faster and safer than large, rare, manual ones. The capabilities that predict performance include version control, trunk-based development, continuous integration, test automation, loosely coupled architecture and a blameless culture: much of this book.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 230" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The four key DORA metrics. Throughput: deployment frequency and lead time for changes. Stability: change failure rate and time to restore service. Research found that high performers do well on both kinds at once: speed and stability are not a trade-off." xmlns="http://www.w3.org/2000/svg">
@@ -1033,9 +1037,9 @@ Once software runs, the team needs to know whether it is working and, when it is
 <figcaption>The classic four from DORA and Accelerate (2018). Since 2024 DORA also tracks a fifth, deployment rework rate.</figcaption>
 </figure>
 
-The DevOps Research and Assessment (DORA) programme surveyed tens of thousands of professionals over many years. Its four key metrics, popularised by Forsgren, Humble and Kim in *Accelerate* (2018), measure delivery **throughput** and **stability**. DORA's later reports renamed time to restore as **failed deployment recovery time**, regrouped the metrics, and in 2024 added a fifth, **deployment rework rate** (the share of deployments that are unplanned fixes for production problems), but the core finding stands: the best-performing teams deploy more often **and** fail less, because small, frequent, automated changes are both faster and safer than large, rare, manual ones. The capabilities that predict performance include version control, trunk-based development, continuous integration, test automation, loosely coupled architecture and a blameless culture: much of this book.
-
 ## When things go wrong
+
+Failures will happen. What matters is detecting them quickly, limiting the damage, and learning from them.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 230" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The incident lifecycle: detect, through an alert or a report; triage and declare, assigning a severity and an incident commander; mitigate, restoring service first, for example by rolling back; resolve the underlying cause; hold a blameless postmortem; and track the follow-up actions to completion." xmlns="http://www.w3.org/2000/svg">
@@ -1187,8 +1191,6 @@ The DevOps Research and Assessment (DORA) programme surveyed tens of thousands o
 </svg>
 <figcaption>Restore service first, investigate second, and focus the postmortem on systems, not on blame.</figcaption>
 </figure>
-
-Failures will happen. What matters is detecting them quickly, limiting the damage, and learning from them.
 
 - **Mitigate first**: roll back, switch a feature flag off, fail over. Diagnosis can wait until users are no longer affected.
 - **Clear roles**: an incident commander coordinates; others investigate or communicate.

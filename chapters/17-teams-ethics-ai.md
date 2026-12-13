@@ -1,10 +1,12 @@
 # Chapter 17: Teams, Ethics and AI-Assisted Development
 
-Software is built by people, for people, and increasingly with the help of AI tools. This last chapter looks at the human side of software engineering: how teams work, the professional and ethical responsibilities of engineers, especially those who build security tools, and how to use AI coding assistants without giving up the discipline the rest of the book has described.
+Software is built by people, for people, and increasingly with the help of artificial intelligence (AI) tools. This last chapter looks at the human side of software engineering: how teams work, the professional and ethical responsibilities of engineers, especially those who build security tools, and how to use AI coding assistants without giving up the discipline the rest of the book has described.
 
 ## Teams
 
 ### How teams form
+
+Bruce Tuckman's model describes stages most teams pass through. **Storming**, the phase of disagreement about roles and approaches, is uncomfortable but normal; teams that suppress it never reach real agreement. Explicit **working agreements** ("pull requests reviewed within one working day", "core hours 10:00 to 15:00", "we disagree in the meeting, not afterwards") speed the move to norming.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 240" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Tuckman&#x27;s stages of team development: forming, polite and uncertain; storming, conflict over roles and approaches; norming, agreed ways of working; performing, effective and self-directed; and adjourning, when the team disbands. Team performance dips during storming and rises through norming and performing." xmlns="http://www.w3.org/2000/svg">
@@ -150,13 +152,13 @@ Software is built by people, for people, and increasingly with the help of AI to
 <figcaption>Storming is normal. Retrospectives and explicit working agreements help a team move through it.</figcaption>
 </figure>
 
-Bruce Tuckman's model describes stages most teams pass through. **Storming**, the phase of disagreement about roles and approaches, is uncomfortable but normal; teams that suppress it never reach real agreement. Explicit **working agreements** ("pull requests reviewed within one working day", "core hours 10:00 to 15:00", "we disagree in the meeting, not afterwards") speed the move to norming.
-
 ### What makes teams effective
 
 Google's Project Aristotle, a study of 180 of its teams published in 2015, found that **psychological safety**, the shared belief that it is safe to take interpersonal risks such as admitting a mistake or asking a naive question, mattered more than any other factor it measured. Dependability, clear structure and goals, meaning, and impact followed. The same theme appears in the blameless postmortems of Chapter 14 and in effective code review (Chapter 8): teams that are afraid hide problems; teams that feel safe surface them early, when they are cheap to fix.
 
 ### Team size and communication
+
+Communication overhead grows quickly with team size. Amazon's "two-pizza team" guideline, Scrum's recommendation of ten or fewer people, and Brooks's law (Chapter 1) all point the same way: keep teams small, and split large efforts into several small teams with clear interfaces.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Communication paths grow with the square of team size: n times n minus one over two. Three people have 3 paths, five have 10, and ten have 45. This is one reason behind Brooks&#x27;s law, that adding people to a late project makes it later." xmlns="http://www.w3.org/2000/svg">
@@ -315,8 +317,6 @@ Google's Project Aristotle, a study of 180 of its teams published in 2015, found
 <figcaption>Small teams communicate cheaply. Large efforts split into small, loosely coupled teams, which is Conway's law in reverse.</figcaption>
 </figure>
 
-Communication overhead grows quickly with team size. Amazon's "two-pizza team" guideline, Scrum's recommendation of ten or fewer people, and Brooks's law (Chapter 1) all point the same way: keep teams small, and split large efforts into several small teams with clear interfaces.
-
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Conway&#x27;s law: organisations design systems that mirror their communication structure. Three separate teams for scanning, analysis and reporting tend to produce three components with interfaces where the teams meet. The inverse Conway manoeuvre shapes teams to match the architecture you want." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -430,7 +430,7 @@ Communication overhead grows quickly with team size. Amazon's "two-pizza team" g
 | Tester or QA engineer | Test strategy, exploratory testing | Shared; every developer writes tests |
 | Site reliability or operations engineer | Running the system | The developers themselves (DevOps) |
 | Security champion | Security practices in the team | One developer, trained in threat modelling |
-| UX designer | Usability of interfaces and reports | Consulted for the HTML report |
+| user experience (UX) designer | Usability of interfaces and reports | Consulted for the HTML report |
 
 In small teams, people hold several roles. What matters is that each responsibility has an owner.
 
@@ -628,7 +628,7 @@ The code gives a clear priority: the public interest comes first, then the clien
 
 ### Privacy and data protection
 
-NetWarden's results are personal data in some jurisdictions (IP addresses can identify people) and sensitive security data everywhere. Laws such as Canada's **PIPEDA**, the EU's **GDPR** and many others require a lawful purpose for collecting data, collecting no more than necessary (**data minimisation**), protecting it, and keeping it no longer than needed. Privacy, like security, is best designed in: **privacy by design**.
+NetWarden's results are personal data in some jurisdictions (IP addresses can identify people) and sensitive security data everywhere. Laws such as Canada's **Personal Information Protection and Electronic Documents Act (PIPEDA)**, the European Union (EU)'s **General Data Protection Regulation (GDPR)** and many others require a lawful purpose for collecting data, collecting no more than necessary (**data minimisation**), protecting it, and keeping it no longer than needed. Privacy, like security, is best designed in: **privacy by design**.
 
 ### Building security tools responsibly
 
@@ -788,7 +788,7 @@ Scanning or probing systems without permission can be a criminal offence. In Can
 
 ### Open source and licences
 
-NetWarden is released under the **MIT licence**, which allows anyone to use, modify and redistribute it with attribution. **Copyleft** licences such as the GPL require derived works to be released under the same licence. Before adding a dependency or copying code, check that its licence is compatible with yours; tools that generate an SBOM (Chapter 12) can also list licences.
+NetWarden is released under the **MIT licence**, which allows anyone to use, modify and redistribute it with attribution. **Copyleft** licences such as the GNU General Public License (GPL) require derived works to be released under the same licence. Before adding a dependency or copying code, check that its licence is compatible with yours; tools that generate an SBOM (Chapter 12) can also list licences.
 
 ## AI-assisted development
 

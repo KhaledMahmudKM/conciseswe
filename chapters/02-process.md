@@ -8,6 +8,8 @@ A **software process** is the set of activities, in some order, that turns an id
 
 ### Waterfall
 
+The **waterfall** model runs the lifecycle activities in sequence, each producing a document that is reviewed and signed off before the next phase starts. It is usually attributed to Winston Royce's 1970 paper, which, ironically, presented the strict sequence as risky and recommended feedback loops and prototyping.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The waterfall model: requirements, design, implementation, verification and maintenance in sequence, each phase finishing and signing off a document before the next begins. Dashed arrows show the feedback that Royce himself said was needed but that the model makes expensive." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -153,8 +155,6 @@ A **software process** is the set of activities, in some order, that turns an id
 <figcaption>Simple to plan and control, but it assumes requirements are known and stable at the start.</figcaption>
 </figure>
 
-The **waterfall** model runs the lifecycle activities in sequence, each producing a document that is reviewed and signed off before the next phase starts. It is usually attributed to Winston Royce's 1970 paper, which, ironically, presented the strict sequence as risky and recommended feedback loops and prototyping.
-
 | Strengths | Weaknesses |
 |---|---|
 | Easy to plan, staff and track | Requirements must be known at the start |
@@ -162,6 +162,8 @@ The **waterfall** model runs the lifecycle activities in sequence, each producin
 | Suits stable, well-understood problems | Errors in early phases are found late, when they are most expensive |
 
 ### The V-model
+
+The **V-model** is a refinement of waterfall that pairs every specification with the test level that will verify it. Acceptance tests are designed from the requirements, system tests from the system specification, integration tests from the architecture, and unit tests from the detailed design. It is common in safety-critical domains such as automotive, aerospace and medical devices, where standards demand traceability from every requirement to the test that proves it.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 290" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The V-model pairs each development phase on the left with a testing phase on the right: requirements with acceptance testing, system specification with system testing, architecture with integration testing, and detailed design with unit testing. Coding sits at the bottom of the V." xmlns="http://www.w3.org/2000/svg">
@@ -308,12 +310,12 @@ The **waterfall** model runs the lifecycle activities in sequence, each producin
 <figcaption>Tests are planned when each specification is written, long before there is code to run.</figcaption>
 </figure>
 
-The **V-model** is a refinement of waterfall that pairs every specification with the test level that will verify it. Acceptance tests are designed from the requirements, system tests from the system specification, integration tests from the architecture, and unit tests from the detailed design. It is common in safety-critical domains such as automotive, aerospace and medical devices, where standards demand traceability from every requirement to the test that proves it.
-
 ### Incremental and iterative development
 
+**Incremental** development delivers the system in slices, each adding functionality on top of the last. **Iterative** development builds a rough version of the whole and refines it in repeated passes. Both bring working software forward, so users can give feedback early, and both reduce the risk of discovering at the end that the product is wrong. The Rational Unified Process (RUP), popular in the 2000s, organised iterations into four phases: inception, elaboration, construction and transition.
+
 <figure class="diagram">
-<svg viewBox="0 0 720 270" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Incremental versus iterative development. Incremental: deliver the product in slices, each one finished, like painting a picture one finished section at a time. Iterative: build a rough version of the whole and refine it in each pass. Agile methods combine both: each iteration delivers a small, working, improved increment." xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 270" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Incremental versus iterative development. Incremental: deliver the product in slices, each one finished, like painting a picture one finished section at a time. Iterative: build a rough version of the whole and refine it in each pass. Combining both: each short iteration delivers a small, working, improved increment." xmlns="http://www.w3.org/2000/svg">
 <style>
 .s2c{ font-family:var(--sans),sans-serif; }
 .s2c .box{ fill:var(--bg-soft); stroke:var(--border); stroke-width:1.5; }
@@ -414,17 +416,17 @@ The **V-model** is a refinement of waterfall that pairs every specification with
 <rect x="600" y="40" width="100" height="70" rx="4" class="k-purple" style="fill-opacity:1.0"/>
 <text x="650" y="80" text-anchor="middle" class="kb-purple">finished</text>
 <rect x="20" y="150" width="680" height="60" rx="7" class="k-coral"/>
-<text x="360.0" y="175.5" text-anchor="middle" class="kb-coral">agile: iterative and incremental</text>
-<text x="360.0" y="193.5" text-anchor="middle" class="ks-coral">each 2-week sprint adds a working slice and improves what exists</text>
-<text x="360" y="248" text-anchor="middle" class="c">NetWarden: sprint 1 scope + discovery, sprint 2 vulnerabilities + reports, sprint 3 history + CI</text>
+<text x="360.0" y="175.5" text-anchor="middle" class="kb-coral">iterative and incremental together</text>
+<text x="360.0" y="193.5" text-anchor="middle" class="ks-coral">each short iteration adds a working slice and improves what exists</text>
+<text x="360" y="248" text-anchor="middle" class="c">NetWarden: iteration 1 scope + discovery, iteration 2 vulnerabilities + reports, iteration 3 history + CI</text>
 </g>
 </svg>
 <figcaption>Both reduce risk by producing something real early. Most modern processes do both at once.</figcaption>
 </figure>
 
-**Incremental** development delivers the system in slices, each adding functionality on top of the last. **Iterative** development builds a rough version of the whole and refines it in repeated passes. Both bring working software forward, so users can give feedback early, and both reduce the risk of discovering at the end that the product is wrong. The Rational Unified Process (RUP), popular in the 2000s, organised iterations into four phases: inception, elaboration, construction and transition.
-
 ### The spiral model
+
+Barry Boehm's **spiral model** (1986) organises development as a series of loops. Each loop sets objectives, identifies the biggest remaining **risks** and resolves them, often by building a prototype, then develops and tests a version, and plans the next loop. It is less a recipe than a principle that still matters: **let risk decide what to do next**. For NetWarden, the biggest early risk was whether banner-based version detection would be accurate enough, so the first prototype did only that.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 330" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Boehm&#x27;s spiral model: each loop of the spiral passes through four quadrants: determine objectives, identify and resolve risks (often with a prototype), develop and test, and plan the next iteration. The spiral widens as cost and commitment grow." xmlns="http://www.w3.org/2000/svg">
@@ -525,7 +527,7 @@ The **V-model** is a refinement of waterfall that pairs every specification with
 <g class="s2d">
 <line x1="60" y1="168" x2="660" y2="168" class="ln"/>
 <line x1="360" y1="18" x2="360" y2="318" class="ln"/>
-<path d="M342 168 L340 171 L340 174 L339 177 L340 180 L342 184 L345 187 L349 190 L354 193 L360 194 L366 195 L373 195 L380 195 L387 193 L394 190 L400 185 L405 180 L410 175 L412 168 L413 161 L413 154 L410 146 L406 139 L400 133 L392 127 L382 122 L372 118 L360 116 L348 115 L335 116 L323 119 L311 124 L300 130 L290 138 L282 147 L277 157 L274 168 L273 179 L275 191 L280 203 L288 213 L298 223 L311 232 L326 238 L342 243 L360 246 L378 246 L397 244 L415 239 L431 232 L447 222 L460 211 L470 198 L477 183 L481 168 L481 152 L477 136 L469 121 L458 106 L444 93 L426 82 L406 74 L384 68 L360 65 L336 65 L312 68 L288 75 L267 85 L247 97 L231 112 L218 129 L209 148 L205 168" class="ar"/>
+<path d="M355.1 163.1 L355.0 161.5 L355.4 160.0 L356.4 158.5 L357.9 157.2 L360.0 156.1 L362.6 155.2 L365.6 154.8 L368.9 154.7 L372.5 155.1 L376.2 156.1 L379.8 157.5 L383.2 159.4 L386.3 161.9 L388.9 164.7 L390.8 168.0 L392.0 171.6 L392.3 175.4 L391.7 179.3 L390.1 183.2 L387.4 186.9 L383.7 190.5 L379.0 193.6 L373.5 196.3 L367.1 198.4 L360.0 199.7 L352.4 200.3 L344.6 200.1 L336.6 198.9 L328.8 196.9 L321.3 193.9 L314.5 190.1 L308.5 185.5 L303.5 180.2 L299.7 174.4 L297.4 168.0 L296.6 161.3 L297.4 154.5 L300.0 147.8 L304.2 141.2 L310.1 135.1 L317.6 129.5 L326.5 124.8 L336.7 120.9 L348.0 118.1 L360.0 116.5 L372.5 116.2 L385.2 117.1 L397.8 119.5 L409.9 123.1 L421.1 128.1 L431.2 134.2 L439.9 141.5 L446.7 149.6 L451.7 158.6 L454.4 168.0 L454.8 177.8 L452.8 187.6 L448.3 197.2 L441.5 206.4 L432.4 214.9 L421.1 222.5 L407.9 228.9 L393.1 233.9 L377.0 237.4 L360.0 239.3 L342.5 239.4 L324.9 237.7 L307.8 234.2 L291.4 228.9 L276.4 221.9 L263.1 213.4 L251.8 203.5 L243.0 192.5 L237.0 180.5 L233.8 168.0 L233.8 155.1 L237.0 142.3 L243.3 129.8 L252.8 118.0 L265.2 107.1 L280.2 97.5 L297.7 89.5 L317.1 83.3 L338.0 79.0 L360.0 76.9 L382.5 77.1 L404.9 79.5 L426.7 84.2 L447.2 91.1 L466.1 100.1" class="ar"/>
 <text x="80" y="40" text-anchor="start" class="kh-blue">1. objectives, alternatives</text>
 <text x="640" y="40" text-anchor="end" class="kh-red">2. evaluate risks, prototype</text>
 <text x="640" y="304" text-anchor="end" class="kh-teal">3. develop and test</text>
@@ -535,8 +537,6 @@ The **V-model** is a refinement of waterfall that pairs every specification with
 </svg>
 <figcaption>Risk drives the process: each loop tackles the biggest remaining risk before committing more money.</figcaption>
 </figure>
-
-Barry Boehm's **spiral model** (1986) organises development as a series of loops. Each loop sets objectives, identifies the biggest remaining **risks** and resolves them, often by building a prototype, then develops and tests a version, and plans the next loop. It is less a recipe than a principle that still matters: **let risk decide what to do next**. For NetWarden, the biggest early risk was whether banner-based version detection would be accurate enough, so the first prototype did only that.
 
 ## Agile development
 
@@ -626,7 +626,7 @@ By the late 1990s many practitioners felt that heavyweight processes produced do
 <text x="360" y="240" text-anchor="middle" class="c">"while there is value in the items on the right, we value the items on the left more"</text>
 </g>
 </svg>
-<figcaption>A statement of priorities, not a ban on documents or plans. NetWarden still has an SRS, just a lean one.</figcaption>
+<figcaption>A statement of priorities, not a ban on documents or plans. NetWarden still has a software requirements specification (SRS), just a lean one.</figcaption>
 </figure>
 
 The manifesto is backed by twelve principles, including: deliver working software frequently, from a couple of weeks to a couple of months; welcome changing requirements, even late; business people and developers work together daily; build projects around motivated individuals; the best measure of progress is working software; maintain a sustainable pace; and at regular intervals the team reflects on how to become more effective.
@@ -635,8 +635,10 @@ Agile is a set of values, not a single method. The most widely used frameworks a
 
 ### Scrum
 
+**Scrum**, described by Ken Schwaber and Jeff Sutherland in the *Scrum Guide* (the official edition is still the 2020 one; a 2025 *Expansion Pack* by Sutherland and colleagues adds optional guidance), organises work into **sprints** of one month or less, usually two weeks.
+
 <figure class="diagram">
-<svg viewBox="0 0 720 330" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The Scrum framework: the product owner orders the product backlog; sprint planning selects items into the sprint backlog; the developers work for a sprint of up to one month, meeting daily for 15 minutes; the sprint produces an increment that meets the definition of done; the sprint review inspects the increment with stakeholders and the retrospective improves the way the team works." xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 404" style="width:100%;height:auto;max-width:720px" role="img" aria-label="The Scrum framework: the product owner orders the product backlog; sprint planning selects items into the sprint backlog; the developers work for a sprint of up to one month, meeting daily for 15 minutes; the sprint produces an increment that meets the definition of done; the sprint review inspects the increment with stakeholders and the retrospective improves the way the team works. Below the flow, a legend lists the three accountabilities, five events and three artifacts that the caption counts." xmlns="http://www.w3.org/2000/svg">
 <style>
 .s2f{ font-family:var(--sans),sans-serif; }
 .s2f .box{ fill:var(--bg-soft); stroke:var(--border); stroke-width:1.5; }
@@ -781,13 +783,13 @@ Agile is a set of values, not a single method. The most widely used frameworks a
 <text x="355.0" y="146.5" text-anchor="middle" class="kb-purple">sprint</text>
 <text x="355.0" y="164.5" text-anchor="middle" class="kb-purple">backlog</text>
 <text x="355.0" y="182.5" text-anchor="middle" class="ks-purple">+ sprint goal</text>
-<circle cx="500" cy="160" r="62" class="k-amber"/>
-<text x="500" y="154" text-anchor="middle" class="kb-amber">sprint</text>
-<text x="500" y="172" text-anchor="middle" class="ks-amber">1 to 4 weeks</text>
-<path d="M500 76 C 540 50, 580 60, 570 98" class="ar-amber"/>
-<text x="560" y="46" text-anchor="middle" class="kh-amber">daily scrum, 15 min</text>
+<rect x="440" y="120" width="120" height="80" rx="7" class="k-amber"/>
+<text x="500" y="156.5" text-anchor="middle" class="kb-amber">sprint</text>
+<text x="500" y="174.5" text-anchor="middle" class="ks-amber">1 to 4 weeks</text>
+<path d="M500 74 C 548 50, 590 66, 548 116" class="ar-amber"/>
+<text x="560" y="44" text-anchor="middle" class="kh-amber">daily scrum, 15 min</text>
 <line x1="412" y1="160" x2="436" y2="160" class="ar"/>
-<line x1="564" y1="160" x2="576" y2="160" class="ar"/>
+<line x1="562" y1="160" x2="576" y2="160" class="ar"/>
 <rect x="578" y="120" width="122" height="80" rx="7" class="k-green"/>
 <text x="639.0" y="146.5" text-anchor="middle" class="kb-green">increment</text>
 <text x="639.0" y="164.5" text-anchor="middle" class="ks-green">meets the</text>
@@ -802,13 +804,14 @@ Agile is a set of values, not a single method. The most widely used frameworks a
 <line x1="428" y1="275" x2="402" y2="275" class="ar"/>
 <path d="M248 275 C 120 275, 80 240, 80 202" class="ad"/>
 <text x="150" y="316" text-anchor="middle" class="c">feedback updates the backlog</text>
-<text x="20" y="40" text-anchor="start" class="b">roles: product owner (what), scrum master (how well), developers (how)</text>
+<line x1="20" y1="336" x2="700" y2="336" class="ln"/>
+<text x="360" y="356" text-anchor="middle" class="s"><tspan class="b">3 accountabilities:</tspan> product owner (what), scrum master (how well), developers (how)</text>
+<text x="360" y="374" text-anchor="middle" class="s"><tspan class="b">5 events:</tspan> the sprint, sprint planning, daily scrum, sprint review, sprint retrospective</text>
+<text x="360" y="392" text-anchor="middle" class="s"><tspan class="b">3 artifacts:</tspan> product backlog, sprint backlog, increment</text>
 </g>
 </svg>
-<figcaption>Scrum is deliberately small: three accountabilities, five events, three artifacts.</figcaption>
+<figcaption>Scrum is deliberately small: three accountabilities, five events and three artifacts, listed under the flow.</figcaption>
 </figure>
-
-**Scrum**, described by Ken Schwaber and Jeff Sutherland in the *Scrum Guide* (the official edition is still the 2020 one; a 2025 *Expansion Pack* by Sutherland and colleagues adds optional guidance), organises work into **sprints** of one month or less, usually two weeks.
 
 | Element | What it is | NetWarden example |
 |---|---|---|
@@ -821,11 +824,13 @@ Agile is a set of values, not a single method. The most widely used frameworks a
 | **Sprint planning** | What can be done this sprint, and how? | 8 hours at most for a one-month sprint |
 | **Daily scrum** | 15 minutes to inspect progress towards the sprint goal | Every morning at 9:30 |
 | **Sprint review** | Inspect the increment with stakeholders; adapt the backlog | Demo to the security manager |
-| **Sprint retrospective** | Inspect and improve how the team works | "Reviews take too long: limit PR size" |
+| **Sprint retrospective** | Inspect and improve how the team works | "Reviews take too long: limit pull request (PR) size" |
 
 The **definition of done** is a shared checklist that every increment must satisfy, for example: tests written and passing, coverage at least 90%, code reviewed, documentation updated. NetWarden's is in its `CONTRIBUTING.md`. Without it, "done" means something different to each person.
 
 ### Kanban
+
+**Kanban**, adapted from Toyota's production system, visualises work on a board and limits **work in progress** (WIP). There are no sprints and no prescribed roles; items are pulled when there is capacity. WIP limits make bottlenecks visible: if "review" is full, developers stop starting new work and help review instead. Teams measure **lead time** (from request to delivery) and **throughput** (items finished per week). Kanban suits work that arrives continuously and unpredictably, such as operations, support, and maintenance of a released product like NetWarden 1.x.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 285" style="width:100%;height:auto;max-width:720px" role="img" aria-label="A Kanban board for NetWarden with columns backlog, ready, in progress with a work-in-progress limit of 3, review with a limit of 2, and done. Cards move right as work progresses; a column at its limit cannot accept more work, which exposes bottlenecks." xmlns="http://www.w3.org/2000/svg">
@@ -960,10 +965,8 @@ The **definition of done** is a shared checklist that every increment must satis
 <text x="360" y="276" text-anchor="middle" class="c">pull work when there is capacity; limit work in progress; measure lead time</text>
 </g>
 </svg>
-<figcaption>Kanban has no sprints: work flows continuously, and WIP limits keep it flowing.</figcaption>
+<figcaption>Kanban has no sprints: work flows continuously, and work in progress (WIP) limits keep it flowing.</figcaption>
 </figure>
-
-**Kanban**, adapted from Toyota's production system, visualises work on a board and limits **work in progress** (WIP). There are no sprints and no prescribed roles; items are pulled when there is capacity. WIP limits make bottlenecks visible: if "review" is full, developers stop starting new work and help review instead. Teams measure **lead time** (from request to delivery) and **throughput** (items finished per week). Kanban suits work that arrives continuously and unpredictably, such as operations, support, and maintenance of a released product like NetWarden 1.x.
 
 ### Extreme Programming
 
@@ -978,6 +981,8 @@ Large organisations use frameworks such as SAFe (Scaled Agile Framework) or LeSS
 Agile shortened the loop between customers and developers. **DevOps** extends it to operations: the same team builds, deploys and runs the software, using automation so that releasing is frequent and safe. Chapters 13 and 14 cover it in depth.
 
 ## Choosing a process
+
+Boehm and Turner's *Balancing Agility and Discipline* (2003) suggests looking at a project's characteristics. Uncertain requirements, a small team and an available customer favour agile methods. Safety-critical systems, regulatory audits, large distributed teams and fixed-price contracts favour more planning and documentation. Most projects have some of each, so the honest answer is usually "agile, with as much discipline as the risks require".
 
 <figure class="diagram">
 <svg viewBox="0 0 720 270" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Choosing a process: plan-driven approaches suit stable, well-understood requirements, safety-critical or regulated systems, large distributed teams and fixed contracts. Agile approaches suit uncertain or changing requirements, small co-located teams, frequent releases and an available customer. Most organisations use a hybrid." xmlns="http://www.w3.org/2000/svg">
@@ -1086,8 +1091,6 @@ Agile shortened the loop between customers and developers. **DevOps** extends it
 </svg>
 <figcaption>Boehm and Turner's home grounds: choose by risk, and mix where a project has features of both.</figcaption>
 </figure>
-
-Boehm and Turner's *Balancing Agility and Discipline* (2003) suggests looking at a project's characteristics. Uncertain requirements, a small team and an available customer favour agile methods. Safety-critical systems, regulatory audits, large distributed teams and fixed-price contracts favour more planning and documentation. Most projects have some of each, so the honest answer is usually "agile, with as much discipline as the risks require".
 
 NetWarden was developed with **Scrum** in three two-week sprints, because the requirements were expected to change as users saw early versions. Its safety requirements, however, were fixed before the first line of code, in the plan-driven spirit, because the cost of getting them wrong was unacceptable.
 

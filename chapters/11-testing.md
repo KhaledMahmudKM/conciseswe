@@ -4,6 +4,8 @@
 
 ## Vocabulary
 
+Testing has a precise vocabulary that everyday speech tends to blur. It helps to separate the mistake a person makes, the flaw it leaves in the code, and the wrong behaviour you finally observe. The diagram follows that chain from one to the next, and the table defines each term.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 220" style="width:100%;height:auto;max-width:720px" role="img" aria-label="From mistake to failure. A developer makes an error, for example comparing versions as strings. The error leaves a fault, also called a defect or bug, in the code. When the faulty code runs with certain inputs, such as OpenSSH 10.0p1, it produces a failure: a wrong result visible to the user, here a false CVE report. Testing finds failures; debugging finds faults." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -143,7 +145,7 @@ Edsger Dijkstra's remark that testing "can be used to show the presence of bugs,
 | **Unit** | One function or class in isolation | `test_fingerprint` with nine banners |
 | **Component** | A group of units, collaborators replaced | `test_engine.py` with a fake scanner |
 | **Integration** | Real interactions between parts and with external systems | `test_integration.py`: real sockets against demo services, real SQLite |
-| **System** | The whole system in a realistic environment | Manual scan of a lab VLAN before release |
+| **System** | The whole system in a realistic environment | Manual scan of a lab virtual local area network (VLAN) before release |
 | **Acceptance** | Does it satisfy users and the acceptance criteria? | Gherkin scenarios for each user story, demonstrated at sprint review |
 
 <figure class="diagram">
@@ -274,6 +276,8 @@ Mike Cohn's **test pyramid** recommends many fast unit tests, fewer integration 
 
 ## Writing good tests
 
+Good automated tests are **Fast, Independent, Repeatable, Self-validating and Timely (FIRST)**: Fast, Isolated (independent of each other and of order), Repeatable (same result every run), Self-validating (pass or fail, no reading output), and Timely (written with the code). The **arrange, act, assert** structure keeps each test readable.
+
 <figure class="diagram">
 <svg viewBox="0 0 720 250" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Anatomy of a unit test from NetWarden, in the arrange, act, assert pattern: arrange a scope covering 192.168.56.0/24; act by expanding the target 8.8.8.8 inside pytest.raises; assert that a ScopeError mentioning outside the authorised scope is raised. The test name states the behaviour being checked." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -388,8 +392,6 @@ Mike Cohn's **test pyramid** recommends many fast unit tests, fewer integration 
 </svg>
 <figcaption>One behaviour per test, a name that says what it checks, and no logic in the test itself.</figcaption>
 </figure>
-
-Good automated tests are **FIRST**: Fast, Isolated (independent of each other and of order), Repeatable (same result every run), Self-validating (pass or fail, no reading output), and Timely (written with the code). The **arrange, act, assert** structure keeps each test readable.
 
 pytest makes tests plain functions with plain `assert` statements, and provides **fixtures** for setup and **parametrize** for running one test over many inputs:
 
@@ -871,6 +873,8 @@ The session-scoped fixture `demo_ports` in `tests/conftest.py` starts the fake d
 
 ## Test doubles
 
+When the unit under test depends on something slow, non-deterministic or external, such as a network, a clock, a database or another team's service, tests replace it with a **test double** (Gerard Meszaros's term). NetWarden's engine tests use two:
+
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Test doubles stand in for real collaborators. Dummy: passed but never used. Stub: returns canned answers, like NetWarden&#x27;s FakeScanner returning fixed hosts. Spy: records how it was called, like the Mock subscribed to the event bus. Mock: pre-programmed with expectations and verifies them. Fake: a working but simplified implementation, like the demo services or an in-memory SQLite database." xmlns="http://www.w3.org/2000/svg">
 <style>
@@ -1010,8 +1014,6 @@ The session-scoped fixture `demo_ports` in `tests/conftest.py` starts the fake d
 <figcaption>Doubles make tests fast and deterministic. Too many mocks, though, test the implementation instead of the behaviour.</figcaption>
 </figure>
 
-When the unit under test depends on something slow, non-deterministic or external, such as a network, a clock, a database or another team's service, tests replace it with a **test double** (Gerard Meszaros's term). NetWarden's engine tests use two:
-
 ```python
 def test_out_of_scope_target_never_reaches_the_scanner():
     assessment, scanner = make_assessment([])          # FakeScanner: a stub that also records calls
@@ -1036,6 +1038,8 @@ The first test is the executable form of the most important requirement in the s
 Use doubles with restraint. A test that mocks everything checks that the code calls what it calls, and breaks whenever the implementation changes, even when the behaviour does not. Prefer real objects when they are fast and deterministic, fakes for infrastructure, and mocks mainly for verifying interactions that are themselves the requirement, as in the two tests above.
 
 ## Test-driven development
+
+**Test-driven development** (TDD), from Extreme Programming, writes the test **before** the code, in short cycles:
 
 <figure class="diagram">
 <svg viewBox="0 0 720 275" style="width:100%;height:auto;max-width:720px" role="img" aria-label="Test-driven development: write a failing test (red), write just enough code to pass it (green), then refactor while staying green, and repeat in cycles of a few minutes. Example: a test that Scope rejects more than 1024 hosts fails, a check is added, then the constant MAX_HOSTS is extracted." xmlns="http://www.w3.org/2000/svg">
@@ -1139,10 +1143,8 @@ Use doubles with restraint. A test that mocks everything checks that the code ca
 <path d="M80 172 C 80 110, 140 62, 233 60" class="ar"/>
 </g>
 </svg>
-<figcaption>TDD is a design technique as much as a testing one: writing the test first forces you to decide the interface first.</figcaption>
+<figcaption>test-driven development (TDD) is a design technique as much as a testing one: writing the test first forces you to decide the interface first.</figcaption>
 </figure>
-
-**Test-driven development** (TDD), from Extreme Programming, writes the test **before** the code, in short cycles:
 
 1. **Red**: write a small test for behaviour that does not exist yet; watch it fail.
 2. **Green**: write the simplest code that passes.
@@ -1151,6 +1153,8 @@ Use doubles with restraint. A test that mocks everything checks that the code ca
 TDD gives a fast feedback loop, a test suite as a by-product, and designs that are testable by construction, because the interface is used before it is written. Research results on its effect on quality and productivity are mixed, and it suits some code (logic, parsers, rules) better than other code (user interfaces, exploratory prototypes). Many developers use it selectively. **Behaviour-driven development** (BDD) extends the idea to acceptance tests written in the Given, When, Then language of Chapter 3.
 
 ## Coverage
+
+How much of the code do the tests actually run? Coverage answers that, module by module, by recording which lines execute during the test suite. The chart shows NetWarden's statement coverage, and the command below reproduces it.
 
 <figure class="diagram">
 <svg viewBox="0 0 720 300" style="width:100%;height:auto;max-width:720px" role="img" aria-label="NetWarden&#x27;s statement coverage per module from pytest --cov: checks, engine, events, models and scope 100 percent; knowledge 97, store 97, fingerprint 93, report 93, scanner 91, cli 84 and demo 78 percent; 95 percent overall. The CI pipeline fails below 90 percent." xmlns="http://www.w3.org/2000/svg">
@@ -1302,7 +1306,7 @@ Treat coverage as a **flashlight, not a target**. Low coverage reliably shows un
 
 ## Test management
 
-Larger projects plan testing explicitly. A **test plan** (NetWarden's is `docs/test-plan.md`) records scope, levels, techniques, environments, entry and exit criteria, and responsibilities. The international standard **ISO/IEC/IEEE 29119** describes test processes and documentation; the **ISTQB** certification scheme uses the same vocabulary as this chapter.
+Larger projects plan testing explicitly. A **test plan** (NetWarden's is `docs/test-plan.md`) records scope, levels, techniques, environments, entry and exit criteria, and responsibilities. The international standard **ISO/IEC/IEEE 29119** describes test processes and documentation; the **International Software Testing Qualifications Board (ISTQB)** certification scheme uses the same vocabulary as this chapter.
 
 ## Hands on
 
